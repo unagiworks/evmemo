@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- すべてのプロジェクトの出力先。EXE と DLL は bin\<アーキテクチャ>\<構成>\、中間ファイルは obj\<アーキテクチャ>\<構成>\<プロジェクト>\ に出す -->
+<Project>
+  <PropertyGroup>
+    <EvArch Condition="'$(Platform)'=='Win32'">x86</EvArch>
+    <EvArch Condition="'$(EvArch)'==''">$(Platform)</EvArch>
+    <OutDir>$(MSBuildThisFileDirectory)bin\$(EvArch)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)obj\$(EvArch)\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+</Project>

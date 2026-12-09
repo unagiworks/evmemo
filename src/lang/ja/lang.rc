@@ -1,0 +1,146 @@
+﻿// EvMEMO 言語 DLL：日本語（EVMEMO.ja.DLL）
+// UTF-8（BOM 付き）。文字列の ID は lang/evlang.h、ダイアログの ID は evdll/evdllres.h
+#pragma code_page(65001)
+
+#include <winres.h>
+#include "../../evdll/evdllres.h"
+#include "../../evdll/evdllres.hm"
+#include "../evlang.h"
+
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION EVLANG_FILEVERSION
+ PRODUCTVERSION EVLANG_FILEVERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS EVLANG_FILEFLAGS
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041104b0"
+        BEGIN
+            VALUE "Comments", "https://www.unagiworks.net"
+            VALUE "CompanyName", "UnagiWORKS"
+            VALUE "FileDescription", "EvMEMO 日本語リソース"
+            VALUE "FileVersion", EVLANG_FILEVERSION_STR
+            VALUE "InternalName", "EVMEMO.ja"
+            VALUE "LegalCopyright", "Copyright (C) 1998 Takamasa IMAMURA [UNAGI]"
+            VALUE "OriginalFilename", "EVMEMO.ja.DLL"
+            VALUE "ProductName", "EvMEMO"
+            VALUE "ProductVersion", EVLANG_FILEVERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x411, 1200
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_LANG_VERSION        "1"
+    IDS_FONT_UI             "Yu Gothic UI"
+    IDS_FONT_EDIT           "BIZ UDゴシック"
+    IDS_HELP_URL            "https://www.unagiworks.net/evmemo/help2/ja/"
+
+    IDS_ERR_DOUBLESTART     "二重起動できません。"
+    IDS_ERR_DLL             "DLLが正しくインストールされていません。"
+    IDS_ERR_FILEOPEN        "データファイルを開けませんでした。\n他のアプリケーションが使用中の可能性があります。"
+    IDS_ERR_FILEREAD        "データファイルを読み込めませんでした。"
+    IDS_MSG_FILECREATE      "データファイルを新しく作成します。\n起動後はタスクトレイに常駐します。"
+    IDS_ERR_FILEWRITE       "データファイルを書き込めませんでした。"
+    IDS_ERR_FILEBROKEN      "データファイルが間違っているか壊れている可能性があります。\n"
+    IDS_MSG_FILEVERSION     "このバージョンのEvMEMOでは、このデータファイルを処理できない可能性があります。\nこのまま進めると一部のデータ/属性/設定等が失われます。\n強行しますか？"
+    IDS_MSG_INDEXDELETE     "このインデックスを削除しますか？"
+    IDS_MSG_PAGEDELETE      "このページを削除しますか？"
+    IDS_MSG_QUIT            "EvMEMOを常駐解除しますか？"
+    IDS_ERR_TRAYICON        "タスクトレイアイコンが登録できませんでした。"
+
+    IDS_TIP_NEW             "新しいページ (Insert)"
+    IDS_TIP_DELETE          "ページを削除"
+    IDS_TIP_SEARCH          "検索 (Ctrl+F)"
+    IDS_TIP_SENDTO          "ページを他のインデックスへ移動 (F4)"
+    IDS_TIP_SPIN            "ページの順番を入れ替え"
+    IDS_TIP_WRAP            "折り返しの切り替え"
+
+    IDS_MENU_SETTING        "設定(&S)..."
+    IDS_MENU_HELP           "オンラインヘルプ(&H)...\tF1"
+    IDS_MENU_ABOUT          "バージョン情報(&A)..."
+    IDS_MENU_EXIT           "終了(&X)"
+    IDS_MENU_INDEXNEW       "インデックスの新規作成\tShift+Ins"
+    IDS_MENU_INDEXDELETE    "インデックスの削除\tShift+Del"
+    IDS_MENU_INDEXRENAME    "インデックス名の変更\tF2"
+    IDS_MENU_NEWPAGE        "ページの新規作成\tIns"
+    IDS_MENU_DELETEPAGE     "ページの削除\tDel"
+
+    IDS_NEW_INDEX           "NewINDEX-%c"
+    IDS_NEW_PAGE            "NewPAGE-%02d"
+
+    IDS_ABOUT_CREDIT        "常駐型メモ帳\nEvMEMO version %s\n                   for Windows\nCopyright (c) 1998-2026 Takamasa IMAMURA [UNAGI]\n                   Icon Designed by Tsuyoshi Sonoda [So]\n\nソースコードは MIT ライセンスで公開しています。"
+    IDS_ERR_NEEDHOTKEY      "タスクバー通知領域にアイコンを置かない場合は、\n必ずホットキーを指定してください。"
+    IDS_MSG_NOTFOUND        "「%s」は見つかりませんでした。"
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 221, 128
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "EvMEMOのバージョン情報"
+FONT 9, "Yu Gothic UI", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",1,154,107,57,15
+    ICON            IDI_EVMEMO_DLL,IDD_ABOUT_LOGO,6,11,20,20
+    LTEXT           "",IDD_ABOUT_CREDIT,30,10,190,56
+    ICON            IDI_UNAGIWORKS_DLL,IDD_ABOUT_UNAGIWORKS,180,84,20,20,SS_NOTIFY,WS_EX_TRANSPARENT
+    LTEXT           "",IDC_STATIC1,84,84,96,8,SS_NOTIFY
+    LTEXT           "",IDC_STATIC3,30,66,150,8,SS_NOTIFY
+    LTEXT           "",IDC_STATIC2,84,92,97,8,SS_NOTIFY
+END
+
+IDD_SETTING DIALOGEX 0, 0, 243, 224
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "EvMEMOの設定"
+FONT 9, "Yu Gothic UI", 0, 0, 0x1
+BEGIN
+    CONTROL         "連番(&S)",IDC_SEL_SERIAL,"Button",BS_AUTORADIOBUTTON | WS_GROUP,12,17,90,12,0,HIDC_SEL_SERIAL
+    CONTROL         "本文一行目から取得(&O)",IDC_SEL_TOPLINE,"Button",BS_AUTORADIOBUTTON,12,29,102,14,0,HIDC_SEL_TOPLINE
+    CONTROL         "小(&1)",IDC_SEL_SMLFONT,"Button",BS_AUTORADIOBUTTON | WS_GROUP,12,62,32,10,0,HIDC_SEL_SMLFONT
+    CONTROL         "中(&2)",IDC_SEL_MIDFONT,"Button",BS_AUTORADIOBUTTON,12,74,34,10,0,HIDC_SEL_MIDFONT
+    CONTROL         "大(&3)",IDC_SEL_BIGFONT,"Button",BS_AUTORADIOBUTTON,12,86,37,10,0,HIDC_SEL_BIGFONT
+    CONTROL         "カスタマイズ(&C)",IDC_SEL_CUSTOMFONT,"Button",BS_AUTORADIOBUTTON,48,62,66,10,0,HIDC_SEL_CUSTOMFONT
+    PUSHBUTTON      "フォント(&F)...",IDC_BUT_SELFONT,53,77,52,14,WS_GROUP,0,HIDC_BUT_SELFONT
+    CONTROL         "&ESCキーで閉じる",IDC_CHK_ESCEND,"Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,120,13,108,12,0,HIDC_CHK_ESCEND
+    CONTROL         "&IME自動制御",IDC_CHK_IMECONTROL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,26,108,12,0,HIDC_CHK_IMECONTROL
+    CONTROL         "常に手前に表示(&A)",IDC_CHK_ALWAYTOP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,39,108,12,0,HIDC_CHK_ALWAYTOP
+    CONTROL         "アクティブ時は不透明(&P)",IDC_CHK_OPAQUEACTIVE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,130,51,105,12,0,HIDC_CHK_OPAQUEACTIVE
+    CONTROL         "非常駐モード(&N)",IDC_CHK_NOSTAYMODE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,64,78,12,0,HIDC_CHK_NOSTAYMODE
+    CONTROL         "タスクバー通知領域へアイコンを置かない(&T)",IDC_CHK_ICONNOTEXIST,"Button",BS_AUTOCHECKBOX | BS_MULTILINE | WS_TABSTOP,120,77,115,18,0,HIDC_CHK_ICONNOTEXIST
+    CONTROL         "Markdown入力補助(&M)",IDC_CHK_MARKDOWN,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,97,115,12,0,HIDC_CHK_MARKDOWN
+    GROUPBOX        "TAB幅",IDC_STATIC,7,111,229,25
+    CONTROL         "2文字",IDC_SEL_TAB2,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,20,122,60,10,0,HIDC_SEL_TAB2
+    CONTROL         "4文字",IDC_SEL_TAB4,"Button",BS_AUTORADIOBUTTON,92,122,60,10,0,HIDC_SEL_TAB4
+    CONTROL         "8文字",IDC_SEL_TAB8,"Button",BS_AUTORADIOBUTTON,164,122,60,10,0,HIDC_SEL_TAB8
+    CONTROL         "HotKey1",IDC_HOTKEY,"msctls_hotkey32",WS_BORDER | WS_GROUP | WS_TABSTOP,64,169,98,15,0,HIDC_HOTKEY
+    DEFPUSHBUTTON   "OK",IDOK,132,203,50,14,WS_GROUP
+    PUSHBUTTON      "キャンセル",IDCANCEL,187,203,50,14
+    PUSHBUTTON      "初期設定に戻す(&D)",IDC_BUT_DEFAULT,171,168,66,16,WS_GROUP
+    RTEXT           "起動ホットキー(&H)",IDC_STATIC,7,173,49,8
+    LTEXT           "ホットキーが競合しています",IDC_HOTKEY_WARN,64,187,120,8,NOT WS_VISIBLE
+    GROUPBOX        "空タイトル解決方法",IDC_STATIC,7,6,109,41
+    GROUPBOX        "フォントサイズ",IDC_STATIC,7,51,109,52
+    CONTROL         "",IDC_SLIDER1,"msctls_trackbar32",TBS_AUTOTICKS | WS_TABSTOP,63,141,173,23
+    RTEXT           "不透明度",IDC_STATIC,7,148,44,8
+END
+
+IDD_SEARCH DIALOGEX 0, 0, 232, 47
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "検索"
+FONT 9, "Yu Gothic UI", 0, 0, 0x1
+BEGIN
+    LTEXT           "検索する文字列(&F):",IDC_STATIC,7,9,62,8
+    EDITTEXT        IDC_SEARCH_TEXT,70,7,155,13,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "次を検索(&N)",IDOK,65,26,50,14
+    PUSHBUTTON      "前を検索(&P)",IDC_SEARCH_PREV,120,26,50,14
+    PUSHBUTTON      "閉じる",IDCANCEL,175,26,50,14
+END

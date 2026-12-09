@@ -1,0 +1,465 @@
+<p>This is the online help for EvMEMO Version 2.00.</p>
+<p lang="ja"><a href="https://www.unagiworks.net/evmemo/help2/ja/">日本語</a></p>
+
+<h2 id="toc">Contents</h2>
+<ul>
+<li><a href="#install">Installation</a></li>
+<li><a href="#start">Starting EvMEMO</a></li>
+<li><a href="#screen">The window</a></li>
+<li><a href="#mouse">Mouse operation</a></li>
+<li><a href="#keyboard">Keyboard operation</a></li>
+<li><a href="#input">Typing aids</a></li>
+<li><a href="#search">Find</a></li>
+<li><a href="#url">Opening URLs</a></li>
+<li><a href="#easymove">Quick window move</a></li>
+<li><a href="#datetime">Inserting the current date and time</a></li>
+<li><a href="#exit">Exiting</a></li>
+<li><a href="#menu">Menus</a></li>
+<li><a href="#settings">Settings dialog</a></li>
+<li><a href="#save">When memos are saved</a></li>
+<li><a href="#datafile">The data file</a></li>
+<li><a href="#datapath">Keeping the data file in another folder</a></li>
+<li><a href="#multi">Running more than one EvMEMO</a></li>
+<li><a href="#errors">Error messages</a></li>
+</ul>
+
+<h2 id="install">Installation</h2>
+<p>The distribution archive contains three folders: the 32-bit version (x86), the 64-bit version (x64) and the ARM64 version. Choose the folder that matches your version of Windows, and copy EVMEMO.EXE, EVMEMO.DLL and the language files (EVMEMO.en.DLL, EVMEMO.ja.DLL) from it into one folder.</p>
+<p>Copy the files to a folder you can write to, because the data file (EVMEMO.DAT) and its backup are created in the same folder as EVMEMO.EXE. For example:</p>
+<ul>
+<li><code>C:\Users\&lt;user profile name&gt;\AppData\Local\Programs\EvMEMO</code></li>
+<li>A folder you created yourself, such as <code>C:\Tools\EvMEMO</code></li>
+</ul>
+<p>Avoid folders under <code>C:\Program Files</code>, which you cannot write to without administrator rights (to keep only the data file in another folder, see <a href="#datapath">Keeping the data file in another folder</a>).</p>
+<ul>
+<li>Always use an EXE, DLL and language files that came from the same folder.</li>
+<li>EvMEMO cannot start without a language file. The display language is chosen automatically from the Windows display language (Japanese for Japanese, English for any other language).</li>
+<li>Make sure EvMEMO is not running when you replace the files.</li>
+<li>EvMEMO never writes to the registry. To uninstall, just delete the files.</li>
+</ul>
+
+<h2 id="start">Starting EvMEMO</h2>
+<p>When EvMEMO starts, it adds an icon to the system tray (the notification area of the taskbar). The first time you start EvMEMO (when a new data file is created), the window also opens.</p>
+<p>Left-click this icon or press the hotkey to open the window. The default hotkey is <kbd>Alt</kbd>+<kbd>Z</kbd>; you can change it in the <a href="#settings">Settings dialog</a>.</p>
+<p>What happens depends on the state of the window:</p>
+<table>
+<thead>
+<tr><th>Window state</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>Closed</td><td>Opens the window</td></tr>
+<tr><td>Active</td><td>Closes the window</td></tr>
+<tr><td>Open but not active</td><td>Brings it to the front and activates it</td></tr>
+<tr><td>Minimized</td><td>Restores the window</td></tr>
+</tbody>
+</table>
+<p>EvMEMO remembers the index that was open when you exited and the page shown in each index. They are opened again at the next start.</p>
+
+<h2 id="screen">The window</h2>
+<p>From top to bottom, the window has the following parts.</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-main-en.png" alt="The EvMEMO main window, with index tabs, the page title, the memo text and the status bar" width="506" height="423" loading="lazy"><figcaption>Main window</figcaption></figure>
+<table>
+<thead>
+<tr><th>Part</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Index tabs</td><td>The tabs at the top. Each index can hold several pages, so you can sort your memos.</td></tr>
+<tr><td>Page title</td><td>The title of the current page. The down-arrow button at its right shows the list of pages in the index.</td></tr>
+<tr><td>Buttons</td><td>To the right of the page title. From the left: new page, delete page, find, move page to another index, and change page order (up/down). Hovering over a button shows its description.</td></tr>
+<tr><td>Editor</td><td>Shows the current page. You can always edit it.</td></tr>
+<tr><td>Status bar</td><td>At the bottom. It shows where the focus is, the page number, whether the page has been changed (MODIFY), the font size and the line number. The word wrap icon is at the right end.</td></tr>
+</tbody>
+</table>
+
+<h2 id="mouse">Mouse operation</h2>
+
+<h3 id="mouse-index">Index tabs</h3>
+<p>Click a tab to select an index. Double-click a tab to rename the index (same as <kbd>F2</kbd>).</p>
+<p>Right-clicking an index tab shows this menu:</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-indexmenu-en.png" alt="The menu opened by right-clicking an index tab" width="207" height="120" loading="lazy"><figcaption>Index tab menu</figcaption></figure>
+<table>
+<thead>
+<tr><th>Menu item</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>New index</td><td>Creates a new index at that position</td></tr>
+<tr><td>Delete index</td><td>Deletes that index</td></tr>
+<tr><td>Rename index</td><td>Changes the name of the index</td></tr>
+<tr><td>New page</td><td>Adds a new page to that index</td></tr>
+<tr><td>Delete page</td><td>Deletes the current page</td></tr>
+</tbody>
+</table>
+<ul>
+<li>To create an index at the far right, right-click the empty area beside the tabs.</li>
+<li>To change the order of the indexes, drag an index tab and drop it where you want it.</li>
+</ul>
+
+<h3 id="mouse-page">Page title and buttons</h3>
+<p>Press the down-arrow button at the right of the page title to drop down the titles of all pages in the index. You can select a page here.</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-pagelist-en.png" alt="The page title box opened, listing the pages in the index" width="506" height="423" loading="lazy"><figcaption>Page list</figcaption></figure>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-buttons-en.png" alt="The page title box and the five buttons to its right" width="506" height="28" loading="lazy"><figcaption>Page title and buttons (from the left: new, delete, find, move to another index, change order)</figcaption></figure>
+<table>
+<thead>
+<tr><th>Button</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>New page</td><td>Creates a new page in the current index. How the new page is titled depends on "Untitled pages" in the <a href="#settings">Settings dialog</a>.</td></tr>
+<tr><td>Delete page</td><td>Deletes the page being shown.</td></tr>
+<tr><td>Find</td><td>Opens the Find dialog (same as <kbd>Ctrl</kbd>+<kbd>F</kbd>). (<a href="#search">Find</a>)</td></tr>
+<tr><td>Move page to another index</td><td>Shows a menu listing the indexes. Choose the index to move the page to.</td></tr>
+<tr><td>Change page order (up/down)</td><td>Moves the page up or down in the order.</td></tr>
+</tbody>
+</table>
+
+<h3 id="mouse-wrap">Word wrap icon</h3>
+<p>The icon at the right end of the status bar switches the editor's word wrap mode.</p>
+<table>
+<thead>
+<tr><th>Mode</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Wrap</td><td>Text wraps at the right edge.</td></tr>
+<tr><td>No wrap</td><td>Text does not wrap and runs straight on to the right.</td></tr>
+</tbody>
+</table>
+<p>Each click switches between the two modes. The mode is remembered for each page.</p>
+
+<h3 id="mouse-edit">Editor</h3>
+<ul>
+<li>Click a URL in a memo to open it in your browser. (<a href="#url">Opening URLs</a>)</li>
+<li>Click the <code>[ ]</code> part of a check box (<code>- [ ]</code>) to check or uncheck it. (<a href="#input">Typing aids</a>)</li>
+</ul>
+
+<h2 id="keyboard">Keyboard operation</h2>
+<p>EvMEMO is designed to be used mainly from the keyboard. Learning the following keys makes it comfortable to use.</p>
+<p>Wherever the focus is, pressing <kbd>Esc</kbd> moves the focus to the index tabs. If the "Close with Esc key" option in the <a href="#settings">Settings dialog</a> is on, <kbd>Esc</kbd> closes the window instead.</p>
+
+<h3 id="key-common">Anywhere</h3>
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>F1</kbd></td><td>Opens the online help (this page)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Opens the <a href="#search">Find</a> dialog</td></tr>
+<tr><td><kbd>F3</kbd></td><td>Find next</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>F3</kbd></td><td>Find previous</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd></td><td>Changes the font size</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>-</kbd></td><td>Changes the font size (reverse order)</td></tr>
+<tr><td><kbd>F4</kbd></td><td>Moves the page to another index</td></tr>
+<tr><td><kbd>Ins</kbd></td><td>Creates a new page</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Moves the focus to the index tabs (or closes the window)</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Selects another index</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd></td><td>Selects another index</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>PageDown</kbd> / <kbd>Ctrl</kbd>+<kbd>PageUp</kbd></td><td>Selects another page</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd></td><td>Selects another page</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></td><td><a href="#easymove">Quick window move</a></td></tr>
+</tbody>
+</table>
+<p>Toggling word wrap with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, which existed in Version 1.x, was removed in Version 2.00. Changing the font size, which was on <kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> in Version 1.x, has moved to <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>.</p>
+
+<h3 id="key-index">When the index tabs have the focus</h3>
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Selects another index</td></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Selects another page (the page list drops down at the same time)</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Moves the focus to the next control</td></tr>
+<tr><td><kbd>Del</kbd></td><td>Deletes the selected page</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Ins</kbd></td><td>Creates a new index</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Deletes the index</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Renames the index</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Selects the page and moves the focus to the editor</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>←</kbd> / <kbd>Ctrl</kbd>+<kbd>→</kbd></td><td>Moves the selected index left or right</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>↓</kbd></td><td>Moves the selected page up or down</td></tr>
+</tbody>
+</table>
+
+<h3 id="key-title">When the page title has the focus</h3>
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>Enter</kbd></td><td>Moves the focus to the editor</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves the focus to the next / previous control</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>↓</kbd></td><td>Moves the selected page up or down</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><a href="#datetime">Inserts the current date and time</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><a href="#datetime">Inserts the current date</a></td></tr>
+</tbody>
+</table>
+
+<h3 id="key-edit">When the editor has the focus</h3>
+<p>The basic operations of a Windows edit control are available.</p>
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Select all</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>Cut</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Copy</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>Shift</kbd>+<kbd>Ins</kbd></td><td>Paste</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><a href="#datetime">Inserts the current date and time</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><a href="#datetime">Inserts the current date</a></td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Types a tab character</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves the focus to the page title</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>New line (carries the indentation and the mark at the start of the line over to the next line)</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>New line without the mark at the start of the line</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Checks or unchecks the check box on the line</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Opens the URL at the cursor</td></tr>
+</tbody>
+</table>
+
+<h2 id="input">Typing aids</h2>
+
+<h3 id="autoindent">Keeping the indentation</h3>
+<p>When you press <kbd>Enter</kbd> on a line indented with spaces or tabs, the next line starts with the same indentation.</p>
+<p>When you press <kbd>Enter</kbd> on a line that has only indentation and no text, the indentation is removed and the indented block ends (no new line is added).</p>
+<p>This works regardless of the Markdown editing assist setting.</p>
+
+<h3 id="markdown">Markdown editing assist</h3>
+<p>When you press <kbd>Enter</kbd> on lines like the following, the same mark is automatically inserted at the start of the next line along with the new line. The indentation is carried over too.</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-markdown-en.png" alt="A memo with check boxes, a numbered list and an indented list" width="506" height="423" loading="lazy"><figcaption>Check boxes, a numbered list and an indented list</figcaption></figure>
+<table>
+<thead>
+<tr><th>Kind</th><th>Start of the line</th><th>Inserted on the next line</th></tr>
+</thead>
+<tbody>
+<tr><td>List</td><td><code>- </code> / <code>* </code> / <code>+ </code></td><td>The same mark</td></tr>
+<tr><td>Check box</td><td><code>- [ ] </code> / <code>- [x] </code></td><td><code>- [ ] </code> (unchecked)</td></tr>
+<tr><td>Numbered list</td><td><code>1. </code> / <code>a. </code> / <code>A. </code></td><td>The next number or letter (<code>2. </code> / <code>b. </code> / <code>B. </code>)</td></tr>
+<tr><td>Quote</td><td><code>&gt; </code></td><td>The same mark</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Pressing <kbd>Enter</kbd> on a line that has only the mark and no text removes the mark and ends the list (no new line is added).</li>
+<li>Pressing <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line without the mark.</li>
+<li>You can turn this on or off with "Markdown editing assist" in the <a href="#settings">Settings dialog</a>. It is on by default.</li>
+</ul>
+<p>EvMEMO does not render Markdown. The marks you type are shown as they are.</p>
+
+<h3 id="checkbox">Check boxes</h3>
+<p>A line that starts with <code>- [ ] </code> is treated as a check box. Either of the following switches between <code>[ ]</code> (unchecked) and <code>[x]</code> (checked):</p>
+<ul>
+<li>Click the <code>[ ]</code> part with the mouse</li>
+<li>Put the cursor on the line and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd></li>
+</ul>
+<p>This works when Markdown editing assist is on.</p>
+
+<h3 id="tabwidth">Tab width</h3>
+<p>You can set the display width of a tab to 2, 4 or 8 characters with "Tab width" in the <a href="#settings">Settings dialog</a>. The default is 8 characters.</p>
+
+<h3 id="paste">Line breaks when pasting</h3>
+<p>Some applications, such as Microsoft Teams, put text with LF-only line breaks on the clipboard. EvMEMO converts the line breaks when you paste, so they are preserved.</p>
+<p>When you paste text with line breaks into the page title box or while renaming an index, only the part before the first line break is pasted.</p>
+
+<h2 id="search">Find</h2>
+<p>Searches every page of every index for a string.</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-search-en.png" alt="The Find dialog, with the found text selected on the page" width="506" height="553" loading="lazy"><figcaption>The Find dialog and the found text</figcaption></figure>
+<ol>
+<li>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> or the Find button (magnifying glass) to open the Find dialog.</li>
+<li>Type the string in "Find what" and press "Find Next" (<kbd>Enter</kbd>) or "Find Previous".</li>
+<li>When the string is found, EvMEMO switches to that page and selects the string.</li>
+<li>"Close" (<kbd>Esc</kbd>) closes the dialog. If the string was found, you can start writing right there.</li>
+</ol>
+<p>After the dialog is closed, <kbd>F3</kbd> finds the next and <kbd>Shift</kbd>+<kbd>F3</kbd> the previous occurrence of the same string. If you have not searched yet, they open the Find dialog.</p>
+<ul>
+<li>Only the page text is searched. Page titles and index names are not.</li>
+<li>The search ignores the difference between uppercase and lowercase, and between full-width and half-width characters.</li>
+<li>The search starts at the cursor on the current page. After the last page it continues from the first page.</li>
+<li>If text is selected when you open the dialog, it is put in "Find what". Otherwise the last string you searched for is put there.</li>
+<li>The Find dialog appears just below the EvMEMO window (or just above it if there is no room below).</li>
+<li>If the string is not found, <code>Cannot find "…".</code> is shown.</li>
+<li>There is no replace function.</li>
+</ul>
+
+<h2 id="url">Opening URLs</h2>
+<p>URLs in a memo that start with <code>http://</code> or <code>https://</code> are shown in blue and underlined. Either of the following opens a URL in your default browser:</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-url-en.png" alt="A memo with a URL shown in blue and underlined" width="506" height="423" loading="lazy"><figcaption>How URLs are shown</figcaption></figure>
+<ul>
+<li>Click the URL with the mouse</li>
+<li>Put the cursor on the URL and press <kbd>Alt</kbd>+<kbd>Enter</kbd></li>
+</ul>
+<ul>
+<li>Dragging to select part of a URL does not open it.</li>
+<li>Punctuation that follows a URL (<code>.</code> <code>,</code> and so on) is not included in the URL.</li>
+<li>The URL color follows the Windows hyperlink color.</li>
+<li>Right-clicking a URL opens the menu with the whole URL selected. Choose "Copy" to copy the URL.</li>
+</ul>
+
+<h2 id="easymove">Quick window move</h2>
+<p>When you want to move the window out of the way but would rather not reach for the mouse, this function moves it in one keystroke.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+arrow keys move the window. With more than one display, the window moves to the edge of the display it is on.</p>
+<p>Try it to see how it works.</p>
+
+<h2 id="datetime">Inserting the current date and time</h2>
+<p>Inserts the current date or time into the memo. It works in the editor and in the page title box.</p>
+<table>
+<thead>
+<tr><th>Key</th><th>What is inserted</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Date and time</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Date</td></tr>
+</tbody>
+</table>
+<p>The formats follow your Windows settings. Of the formats under "Regional format" in Settings &gt; Time &amp; language &gt; Language &amp; region, "Short date" is used for the date and "Long time" for the time.</p>
+<ul>
+<li>A space is added after the inserted date or time.</li>
+<li>If text is selected, it is replaced.</li>
+<li>A page title can be up to 127 characters. If inserting would go over 127 characters, nothing is inserted.</li>
+</ul>
+
+<h2 id="exit">Exiting</h2>
+<p>Right-click the icon in the system tray (or open the window's system menu) and choose "Exit". If EvMEMO is resident, you are asked to confirm.</p>
+<p>Closing the window does not exit EvMEMO; it stays resident (unless "Exit when closed" is on).</p>
+
+<h2 id="menu">Menus</h2>
+<p>There are two ways to show the menu:</p>
+<ul>
+<li>The system menu (window menu), shown by clicking the icon at the left end of the main window's title bar. You can also right-click the title bar or press <kbd>Alt</kbd>+<kbd>Space</kbd>.</li>
+<li>The menu shown by right-clicking the EvMEMO icon in the system tray</li>
+</ul>
+<p>When the <a href="#set-noicon">Hide system tray icon</a> setting is on, there is no system tray menu. To change settings, open the window and use the system menu.</p>
+<p>Both menus have the following items:</p>
+<table>
+<thead>
+<tr><th>Menu item</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>Settings...</td><td>Opens the <a href="#settings">Settings dialog</a></td></tr>
+<tr><td>Online Help...</td><td>Opens this page (<kbd>F1</kbd>)</td></tr>
+<tr><td>About EvMEMO...</td><td>Shows the version information</td></tr>
+<tr><td>Exit</td><td>Exits EvMEMO</td></tr>
+</tbody>
+</table>
+
+<h2 id="settings">Settings dialog</h2>
+<p>Open it with "Settings..." on the <a href="#menu">menu</a>.</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-settings-en.png" alt="The EvMEMO Settings dialog, with settings such as font size, hotkey and Markdown editing assist" width="397" height="478" loading="lazy"><figcaption>Settings dialog (default settings)</figcaption></figure>
+
+<h3 id="set-title">Untitled pages</h3>
+<table>
+<thead>
+<tr><th>Choice</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Auto-numbering</td><td>New pages are titled NewPAGE-01, 02, 03 … automatically.</td></tr>
+<tr><td>First line of the page</td><td>A new page takes its title from the first line of its text when you finish editing the page. Spaces at both ends are removed.</td></tr>
+</tbody>
+</table>
+
+<h3 id="set-font">Font size</h3>
+<p>Use this when your display has a high resolution and the text is too small to read. Choose one of three sizes (Small, Medium, Large), or set any font with Custom.</p>
+<p>Small, Medium and Large use Consolas (BIZ UDGothic when EvMEMO is displayed in Japanese).</p>
+<p>To choose any font, select "Custom" and then press the "Font..." button to pick a font. Until you pick one, the text is shown at the Medium size.</p>
+<p>The current font size is shown in the status bar as S (Small), M (Medium), L (Large) or U (Custom). You can also switch it with <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> (the numeric keypad <kbd>+</kbd> / <kbd>-</kbd> work too).</p>
+
+<h3 id="set-esc">Close with Esc key</h3>
+<p><kbd>Esc</kbd> closes the window immediately. If "Exit when closed" is on, EvMEMO exits immediately.</p>
+
+<h3 id="set-ime">Automatic IME control</h3>
+<p>Turns on the IME when the window becomes active, and turns it off when it becomes inactive.</p>
+
+<h3 id="set-top">Always on top</h3>
+<p>Keeps the window in front of other windows, so it is never hidden behind them.</p>
+<p>When this is on, you can also turn on "Opaque while active" below it. With that on, the window is shown fully opaque while it is active, even if you have lowered the <a href="#set-transparent">opacity</a>. The window is see-through while you work in other windows and easy to read when you write a memo. It is off by default.</p>
+
+<h3 id="set-nostay">Exit when closed</h3>
+<p>EvMEMO exits when you close the window. Use this if you do not want EvMEMO to stay resident.</p>
+
+<h3 id="set-noicon">Hide system tray icon</h3>
+<p>EvMEMO does not add an icon to the system tray while it is resident. Use this if your system tray is already crowded with icons.</p>
+<ul>
+<li>You must set a hotkey.</li>
+<li>With this setting, closing the window minimizes EvMEMO to the taskbar instead of hiding it.</li>
+<li>Open the Settings dialog from the window's <a href="#menu">system menu</a>.</li>
+</ul>
+
+<h3 id="set-markdown">Markdown editing assist</h3>
+<p>Turns <a href="#markdown">Markdown editing assist</a> and <a href="#checkbox">check box</a> toggling on or off. It is on by default.</p>
+
+<h3 id="set-tab">Tab width</h3>
+<p>Sets the display width of a tab to 2, 4 or 8 characters. The default is 8 characters.</p>
+
+<h3 id="set-transparent">Opacity</h3>
+<p>The slider sets the opacity of the window. You can see the windows behind EvMEMO through it while you write.</p>
+
+<h3 id="set-hotkey">Hotkey</h3>
+<p>Sets the hotkey that opens the EvMEMO window. The default is <kbd>Alt</kbd>+<kbd>Z</kbd>. Put the focus in the box and press the keys you want to use.</p>
+<p>If another application already uses the keys as a hotkey, "This hotkey is already in use" is shown in red below the box. EvMEMO cannot be opened with that hotkey, so choose other keys.</p>
+<ul>
+<li>Windows passes keys used by another application to that application, so you may not be able to type them into the box (the box shows "None"). In that case too, choose other keys.</li>
+</ul>
+
+<h3 id="set-default">Restore defaults</h3>
+<p>Resets every setting in the dialog to its default value.</p>
+
+<h2 id="save">When memos are saved</h2>
+<p>When you change a memo, "MODIFY" is shown in the status bar. Closing the window then saves the memo data to the file.</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-statusbar-modify-en.png" alt="The status bar showing MODIFY" width="506" height="31" loading="lazy"><figcaption>The status bar when there are changes</figcaption></figure>
+<p>If you leave the window open after changing a memo, the changes are not saved if the system hangs.</p>
+<p>Memo data is also saved when Windows shuts down or you sign out.</p>
+
+<h2 id="datafile">The data file</h2>
+<p>Memos are saved in one data file (EVMEMO.DAT). Normally it is created in the same folder as EVMEMO.EXE.</p>
+
+<h3 id="data-format">Format and compatibility</h3>
+<ul>
+<li>Version 2.00 saves the data file in Unicode (UTF-16).</li>
+<li>Data files of Version 1.41 and earlier can be read as they are. When saved, they are converted to the Version 2.00 format.</li>
+<li>A data file saved by Version 2.00 cannot be read by Version 1.41 or earlier. If you might go back to an older version, make a copy of the data file first.</li>
+</ul>
+
+<h3 id="data-lock">Locking while running</h3>
+<p>While EvMEMO is running, the data file is locked. Other applications cannot change, delete or rename it. They can read or copy it.</p>
+
+<h3 id="data-backup">Backup</h3>
+<p>Each time EvMEMO starts, it makes a copy of the data file as a backup before reading it. The backup has the extension .BAK instead (EVMEMO.BAK) and is placed in the same folder. The previous backup is overwritten.</p>
+<p>If the data file is damaged, restore it from the backup as follows:</p>
+<ol>
+<li>Exit EvMEMO.</li>
+<li>Rename the damaged EVMEMO.DAT or move it somewhere else.</li>
+<li>Rename EVMEMO.BAK to EVMEMO.DAT.</li>
+<li>Start EvMEMO.</li>
+</ol>
+<p>The backup is overwritten at every start. If you notice something wrong with the data file, follow the steps above before you start EvMEMO again. Starting it again overwrites the backup with the damaged contents.</p>
+
+<h2 id="datapath">Keeping the data file in another folder</h2>
+<p>Normally the data file is created in the folder where the EvMEMO executable is. By giving the full path of the data file on the command line, you can keep it in any folder you like.</p>
+<p>If the path contains spaces, enclose it in double quotation marks (<code>"</code>).</p>
+<pre>EVMEMO.EXE "D:\My Data\MEMO.DAT"</pre>
+<p>This is for people who keep programs and data on separate drives.</p>
+
+<h2 id="multi">Running more than one EvMEMO</h2>
+<p>Normally only one EvMEMO can run at a time. As an exception, another one can start if it reads a data file at a different path. This lets you use separate data files with several EvMEMOs.</p>
+<p>Give each data file its own hotkey.</p>
+<p>If you rename the executable, the data file name changes with it (MEMO.DAT for MEMO.EXE). Copy EVMEMO.EXE under another name into the same folder, and each copy uses its own data file.</p>
+<p>For EVMEMO.DLL and the language files, EvMEMO uses files with the same name as the executable (MEMO.DLL, MEMO.en.DLL and so on) if they exist, and otherwise EVMEMO.DLL, EVMEMO.en.DLL and so on. Renaming only the executable is enough.</p>
+
+<h2 id="errors">Error messages</h2>
+<p>EvMEMO may show the following error messages.</p>
+<table>
+<thead>
+<tr><th>Message</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>EvMEMO is already running with this data file.</td><td>EvMEMO is already running with the same data file.</td></tr>
+<tr><td>EVMEMO.DLL is missing or does not match this version of EvMEMO.</td><td>EVMEMO.DLL is not in the same folder as EVMEMO.EXE, or its version does not match. Use the EXE and DLL that came from the same folder of the distribution archive.</td></tr>
+<tr><td>The language file (EVMEMO.en.DLL) is missing or does not match this version of EvMEMO.</td><td>The language file is not in the same folder as EVMEMO.EXE, or its version does not match. Put the language files that came from the same folder of the distribution archive in place.</td></tr>
+<tr><td>Could not open the data file.<br>Another application may be using it.</td><td>Another application has the data file open, so it could not be locked. Close that application and press "Retry".</td></tr>
+<tr><td>Could not read the data file.</td><td>Reading the data file failed. "Retry" reads it again; "Cancel" stops starting up (nothing is written to the data file). Check whether the file is damaged.</td></tr>
+<tr><td>This is not an EvMEMO data file, or the file may be damaged.</td><td>The file is not an EvMEMO data file, or its contents are damaged. If it is damaged, restore it from the <a href="#data-backup">backup</a>.</td></tr>
+<tr><td>This version of EvMEMO may not be able to handle this data file.</td><td>The data file was saved by a newer version of EvMEMO. If you continue, some data or settings may be lost. Use the newer version of EvMEMO.</td></tr>
+<tr><td>A new data file will be created.<br>After startup, EvMEMO stays in the system tray.</td><td>Shown when the data file is not found. You see this message the first time you start EvMEMO. Click "OK" to create the data file and start EvMEMO, or "Cancel" to exit without creating it.</td></tr>
+<tr><td>Could not write the data file.</td><td>Saving the data file failed. Check the free disk space and your permission to write to the folder, then press "Retry". If you choose "Cancel" when exiting, EvMEMO does not exit and keeps running.</td></tr>
+<tr><td>Cannot find "…".</td><td><a href="#search">Find</a> searched every page but did not find the string.</td></tr>
+<tr><td>This hotkey is already in use</td><td>Shown in the Settings dialog. Another application uses the hotkey you set. Choose other keys. (<a href="#set-hotkey">Hotkey</a>)</td></tr>
+<tr><td>Could not add the system tray icon.</td><td>EvMEMO could not add its icon to the system tray.</td></tr>
+<tr><td>If you hide the system tray icon, you must set a hotkey.</td><td>To turn on "Hide system tray icon" in the Settings dialog, set a hotkey.</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,356 @@
+name: Build EvMEMO
+
+permissions:
+  contents: read
+
+# 手動実行：ビルドして Artifacts を作るだけ（タグを選んで実行したときは、下書きの Release も作る）
+# タグ（v*）の push：ビルドして、下書きの Release を作る。公開（Publish）は作者が手動で行う
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build Windows (x86 / x64 / ARM64)
+    runs-on: windows-latest
+    outputs:
+      artifact_name: ${{ steps.stage.outputs.artifact_name }}
+      zip_name: ${{ steps.stage.outputs.zip_name }}
+      version: ${{ steps.stage.outputs.version }}
+      suffix: ${{ steps.stage.outputs.suffix }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Locate Visual Studio & MSBuild
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path $vswhere)) {
+            throw "vswhere.exe not found: $vswhere"
+          }
+
+          # Visual Studio 2026 (v18 / v145) を優先し、無ければ最新を取得
+          $vsPath = & $vswhere -version "[18.0,19.0)" -products * -requires Microsoft.Component.MSBuild -property installationPath | Select-Object -First 1
+          if (-not $vsPath) {
+            $vsPath = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath | Select-Object -First 1
+          }
+          if (-not $vsPath) {
+            throw "Visual Studio with MSBuild not found."
+          }
+
+          $msbuild = Join-Path $vsPath "MSBuild\Current\Bin\MSBuild.exe"
+          if (-not (Test-Path $msbuild)) {
+            throw "MSBuild.exe not found: $msbuild"
+          }
+
+          Write-Host "VS Path : $vsPath"
+          Write-Host "MSBuild : $msbuild"
+          & $msbuild -version
+
+          "VS_PATH=$vsPath" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "MSBUILD_EXE=$msbuild" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Ensure ARM64 MSVC Build Tools
+        shell: pwsh
+        run: |
+          $arm64Cl = Get-ChildItem -Path (Join-Path $env:VS_PATH "VC\Tools\MSVC") -Filter "cl.exe" -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\Hostx64\\arm64\\cl\.exe$' } |
+            Select-Object -First 1
+
+          if ($arm64Cl) {
+            Write-Host "ARM64 MSVC toolset is already installed: $($arm64Cl.FullName)"
+            exit 0
+          }
+
+          Write-Host "Installing Microsoft.VisualStudio.Component.VC.Tools.ARM64..."
+          $installer = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vs_installer.exe"
+          if (-not (Test-Path $installer)) {
+            $installer = "${env:ProgramFiles}\Microsoft Visual Studio\Installer\vs_installer.exe"
+          }
+          if (-not (Test-Path $installer)) {
+            throw "vs_installer.exe not found."
+          }
+
+          $proc = Start-Process -FilePath $installer -ArgumentList @(
+            "modify",
+            "--installPath", "`"$($env:VS_PATH)`"",
+            "--add", "Microsoft.VisualStudio.Component.VC.Tools.ARM64",
+            "--quiet",
+            "--norestart",
+            "--wait"
+          ) -PassThru -Wait
+
+          # 0: 成功, 3010: 再起動保留（ビルド自体は可能）
+          if ($proc.ExitCode -ne 0 -and $proc.ExitCode -ne 3010) {
+            throw "vs_installer.exe failed with exit code $($proc.ExitCode)"
+          }
+
+          $arm64Cl = Get-ChildItem -Path (Join-Path $env:VS_PATH "VC\Tools\MSVC") -Filter "cl.exe" -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\Hostx64\\arm64\\cl\.exe$' } |
+            Select-Object -First 1
+          if (-not $arm64Cl) {
+            throw "ARM64 cl.exe still not found after installation."
+          }
+          Write-Host "Installed ARM64 MSVC toolset: $($arm64Cl.FullName)"
+
+      - name: Build Release | x86
+        shell: pwsh
+        run: |
+          & $env:MSBUILD_EXE EvMemo.sln /t:Rebuild /p:Configuration=Release /p:Platform=x86 /m /v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Release | x64
+        shell: pwsh
+        run: |
+          & $env:MSBUILD_EXE EvMemo.sln /t:Rebuild /p:Configuration=Release /p:Platform=x64 /m /v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Release | ARM64
+        shell: pwsh
+        run: |
+          & $env:MSBUILD_EXE EvMemo.sln /t:Rebuild /p:Configuration=Release /p:Platform=ARM64 /m /v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Stage Release Files
+        id: stage
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          # version.h から配布 ZIP 名を決定（例: 2.00 -> EVMM200M.zip、2.00 + beta5 -> EVMM200Mbeta5.zip）
+          $header = Get-Content -Path "src\version.h" -Raw -Encoding utf8
+          $verMatch = [regex]::Match($header, '#define\s+VERSION_NUMBER\s+L"([^"]+)"')
+          $sufMatch = [regex]::Match($header, '#define\s+VERSION_SUFFIX\s+L"([^"]*)"')
+          $version = ''
+          $suffix = ''
+          if ($verMatch.Success) {
+            $version = $verMatch.Groups[1].Value
+            $verDigits = $version -replace '\.', ''
+            $suffix = if ($sufMatch.Success) { $sufMatch.Groups[1].Value } else { '' }
+            $artifactName = "EVMM${verDigits}M${suffix}"
+          } else {
+            $artifactName = "EvMEMO-Release"
+          }
+          $zipName = "$artifactName.zip"
+
+          $distDir = Join-Path $PWD "dist"
+          $stage = Join-Path $distDir "stage"
+          if (Test-Path $distDir) { Remove-Item -Recurse -Force $distDir }
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+
+          $copiedTxt = Copy-Item -Path "EVMEMO.TXT" -Destination $stage -PassThru
+          $txtHash = (Get-FileHash -Path $copiedTxt.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $fileRows = @("| ``EVMEMO.TXT`` | $($copiedTxt.Length) | ``$txtHash`` |")
+          $fileChecksums = @("$txtHash  EVMEMO.TXT")
+
+          # Release の出力先（bin\<アーキテクチャ>\Release。Directory.Build.props で決めている）
+          $archMap = [ordered]@{
+            "x86"   = "bin\x86\Release"
+            "x64"   = "bin\x64\Release"
+            "ARM64" = "bin\ARM64\Release"
+          }
+
+          # 言語 DLL（EVMEMO.<lang>.DLL）はリソースだけで、本体はデータファイルとして読み込むため、
+          # アーキテクチャに関係なく使える。全アーキテクチャのフォルダーに x86 のビルドを入れて、中身をそろえる
+          $langDir = $archMap["x86"]
+          foreach ($req in @("EVMEMO.en.DLL", "EVMEMO.ja.DLL")) {
+            $reqPath = Join-Path $langDir $req
+            if (-not (Test-Path $reqPath)) {
+              throw "Expected build output not found: $reqPath"
+            }
+          }
+          $langFiles = @(Get-ChildItem -Path $langDir -Filter "EVMEMO.*.DLL" | Sort-Object Name)
+
+          foreach ($arch in $archMap.Keys) {
+            $srcDir = $archMap[$arch]
+            $dstDir = Join-Path $stage $arch
+            New-Item -ItemType Directory -Path $dstDir -Force | Out-Null
+
+            # 必須ファイルの存在を確認
+            foreach ($req in @("EVMEMO.EXE", "EVMEMO.DLL")) {
+              $reqPath = Join-Path $srcDir $req
+              if (-not (Test-Path $reqPath)) {
+                throw "Expected build output not found: $reqPath"
+              }
+            }
+
+            # EXE、DLL、および共通の言語 DLL をコピー
+            $files = @(Get-Item (Join-Path $srcDir "EVMEMO.EXE"), (Join-Path $srcDir "EVMEMO.DLL"))
+            $files += $langFiles
+
+            foreach ($f in $files) {
+              $copied = Copy-Item -Path $f.FullName -Destination $dstDir -PassThru
+              $hash = (Get-FileHash -Path $copied.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+              $relPath = "$arch/$($f.Name)"
+              $fileRows += "| ``$relPath`` | $($f.Length) | ``$hash`` |"
+              $fileChecksums += "$hash  $relPath"
+            }
+          }
+
+          $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+          [System.IO.File]::WriteAllText((Join-Path $distDir "file_checksums.txt"), ($fileChecksums -join "`n") + "`n", $utf8NoBom)
+          [System.IO.File]::WriteAllText((Join-Path $distDir "summary_rows.md"), ($fileRows -join "`n") + "`n", $utf8NoBom)
+
+          "ARTIFACT_NAME=$artifactName" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "ZIP_NAME=$zipName" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          @(
+            "artifact_name=$artifactName",
+            "zip_name=$zipName",
+            "version=$version",
+            "suffix=$suffix"
+          ) | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      # dist/stage を直接アップロードすることで、ダウンロードする Artifact がそのまま一重の <ARTIFACT_NAME>.zip になる
+      - name: Upload Release Package
+        id: upload_release
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: dist/stage
+          compression-level: 6
+          if-no-files-found: error
+
+      - name: Generate SHA-256 Checksums & Summary
+        shell: pwsh
+        env:
+          ARTIFACT_DIGEST: ${{ steps.upload_release.outputs.artifact-digest }}
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $distDir = Join-Path $PWD "dist"
+          $zipName = $env:ZIP_NAME
+          $zipHash = ($env:ARTIFACT_DIGEST -replace '^sha256:', '').Trim().ToLowerInvariant()
+
+          $fileChecksums = Get-Content -Path (Join-Path $distDir "file_checksums.txt") -Encoding utf8
+          $fileRows = Get-Content -Path (Join-Path $distDir "summary_rows.md") -Encoding utf8
+
+          # SHA256SUMS.txt は配布 ZIP の外に出力（UTF-8 BOM なし・LF、sha256sum / shasum -a 256 -c 互換）
+          $checksums = @()
+          if ($zipHash) {
+            $checksums += "$zipHash  $zipName"
+          }
+          $checksums += $fileChecksums
+
+          $checksumPath = Join-Path $distDir "SHA256SUMS.txt"
+          [System.IO.File]::WriteAllText(
+            $checksumPath,
+            ($checksums -join "`n") + "`n",
+            [System.Text.UTF8Encoding]::new($false)
+          )
+
+          $summary = @("## EvMEMO Release Package: ``$zipName``", "", "| Path | Size (bytes) | SHA-256 |", "|---|---:|---|")
+          if ($zipHash) {
+            $summary += "| **$zipName** | (Artifact ZIP) | ``$zipHash`` |"
+          }
+          $summary += $fileRows
+          $summary -join "`n" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Encoding utf8 -Append
+
+          Write-Host "Created: $checksumPath"
+          Get-Content -Path $checksumPath
+
+      # archive: false で ZIP に包まず SHA256SUMS.txt のままアップロード（v7 の仕様によりファイル名がそのまま Artifact 名になる）
+      - name: Upload SHA-256 Checksums
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/SHA256SUMS.txt
+          archive: false
+          if-no-files-found: error
+
+  # タグで実行したときだけ、下書きの Release を作り、配布 zip と SHA256SUMS.txt を添付する。
+  # 公開（Publish）は作者が中身を確かめてから手動で行う。公開済みの Release は差し替えない
+  release:
+    name: Create Draft Release
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+
+    steps:
+      # skip-decompress: Artifacts と同じ zip をそのまま取り出す（SHA256SUMS.txt の zip のハッシュがそのまま合う）
+      - name: Download Release Package
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: release
+          skip-decompress: true
+
+      - name: Download SHA-256 Checksums
+        uses: actions/download-artifact@v8
+        with:
+          name: SHA256SUMS.txt
+          path: release
+
+      - name: Create Draft Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          ZIP_NAME: ${{ needs.build.outputs.zip_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+          SUFFIX: ${{ needs.build.outputs.suffix }}
+        run: |
+          set -euo pipefail
+          cd release
+
+          # タグと version.h の版が合っているかを確かめる（例：v2.00、v2.00beta5）
+          expected="v${VERSION}${SUFFIX}"
+          if [ "$TAG" != "$expected" ]; then
+            echo "::error::タグ $TAG が version.h の版（$expected）と合いません"
+            exit 1
+          fi
+
+          # 取り出した zip の名前を配布 zip の名前にそろえ、SHA256SUMS.txt と照らし合わせる
+          if [ ! -f "$ZIP_NAME" ]; then
+            zips=( *.zip )
+            if [ "${#zips[@]}" -ne 1 ] || [ ! -f "${zips[0]}" ]; then
+              echo "::error::配布 zip が見つかりません"; ls -la; exit 1
+            fi
+            mv "${zips[0]}" "$ZIP_NAME"
+          fi
+          grep "  ${ZIP_NAME}\$" SHA256SUMS.txt | sha256sum -c -
+          zip_hash=$(sha256sum "$ZIP_NAME" | cut -d' ' -f1)
+
+          # 公開済みの Release があれば止める（差し替えない）。下書きがあればファイルだけ入れ替える
+          state=$(gh api "repos/$GH_REPO/releases?per_page=100" --paginate \
+                    --jq ".[] | select(.tag_name == \"$TAG\") | if .draft then \"draft\" else \"published\" end" | head -n1)
+          if [ "$state" = "published" ]; then
+            echo "::error::$TAG の Release は公開済みなので、変更しません"
+            exit 1
+          fi
+          if [ "$state" = "draft" ]; then
+            gh release upload "$TAG" "$ZIP_NAME" SHA256SUMS.txt --clobber
+            echo "下書きの Release（$TAG）のファイルを入れ替えました"
+            exit 0
+          fi
+
+          title="EvMEMO ${VERSION}"
+          prerelease=()
+          if [ -n "$SUFFIX" ]; then
+            title="EvMEMO ${VERSION} ${SUFFIX}"
+            prerelease=( --prerelease )
+          fi
+
+          {
+            echo "## ${title}"
+            echo
+            echo "- 配布 zip：\`${ZIP_NAME}\`（x86 / x64 / ARM64 の EXE、DLL、言語ファイル（EVMEMO.en.DLL、EVMEMO.ja.DLL）と EVMEMO.TXT）"
+            echo "- 変更点：EVMEMO.TXT の更新履歴を参照してください。"
+            echo
+            echo "| ファイル | SHA-256 |"
+            echo "|---|---|"
+            echo "| \`${ZIP_NAME}\` | \`${zip_hash}\` |"
+            echo
+            echo "zip の中の各ファイルのハッシュは SHA256SUMS.txt にあります。"
+          } > notes.md
+
+          gh release create "$TAG" "$ZIP_NAME" SHA256SUMS.txt \
+            --draft --verify-tag "${prerelease[@]}" \
+            --title "$title" --notes-file notes.md
+          echo "下書きの Release（$TAG）を作りました"

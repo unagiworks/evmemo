@@ -1,0 +1,21 @@
+// Microsoft Developer Studio generated Help ID include file.
+// Used by evdll.rc
+//
+#define HIDC_BUT_SELFONT                0x806603e8    // IDD_SETTING
+#define HIDC_CHK_ALWAYTOP               0x806603ff    // IDD_SETTING
+#define HIDC_CHK_ESCEND                 0x806603f1    // IDD_SETTING
+#define HIDC_CHK_ICONNOTEXIST           0x80660404    // IDD_SETTING
+#define HIDC_CHK_IMECONTROL             0x806603ea    // IDD_SETTING
+#define HIDC_CHK_MARKDOWN               0x80660410    // IDD_SETTING
+#define HIDC_SEL_TAB2                   0x80660411    // IDD_SETTING
+#define HIDC_SEL_TAB4                   0x80660412    // IDD_SETTING
+#define HIDC_SEL_TAB8                   0x80660413    // IDD_SETTING
+#define HIDC_CHK_OPAQUEACTIVE           0x80660414    // IDD_SETTING
+#define HIDC_CHK_NOSTAYMODE             0x806603fe    // IDD_SETTING
+#define HIDC_HOTKEY                     0x806603e9    // IDD_SETTING
+#define HIDC_SEL_BIGFONT                0x80660402    // IDD_SETTING
+#define HIDC_SEL_CUSTOMFONT             0x80660403    // IDD_SETTING
+#define HIDC_SEL_MIDFONT                0x80660401    // IDD_SETTING
+#define HIDC_SEL_SERIAL                 0x806603ef    // IDD_SETTING
+#define HIDC_SEL_SMLFONT                0x80660400    // IDD_SETTING
+#define HIDC_SEL_TOPLINE                0x806603f0    // IDD_SETTING

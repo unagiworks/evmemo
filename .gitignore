@@ -1,0 +1,41 @@
+# ビルドの出力（Directory.Build.props で、EXE と DLL は bin\、中間ファイルは obj\ に出す）
+[Bb]in/
+[Oo]bj/
+
+# Directory.Build.props を通さずにビルドしたときの、Visual Studio の既定の出力先
+[Dd]ebug/
+[Rr]elease/
+x86/
+x64/
+ARM64/
+
+# Visual Studio の個人用の設定とキャッシュ
+.vs/
+*.user
+*.suo
+*.aps
+ipch/
+*.VC.db
+*.VC.VC.opendb
+*.sdf
+*.opensdf
+
+# ビルドのログ
+*.log
+*.binlog
+
+# 配布 zip（GitHub Actions の Artifacts で作るため、リポジトリには置かない）
+EVMM*.zip
+
+# GitHub Actions のワークフローが配布 zip をまとめるときの作業用のフォルダー
+dist/
+
+# Claude Code の個人用の設定
+.claude/settings.local.json
+
+# エディターや Windows が作る一時ファイル
+*~
+~$*
+*.tmp
+Thumbs.db
+Desktop.ini

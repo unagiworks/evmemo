@@ -1,0 +1,147 @@
+﻿// EvMEMO language DLL: English (EVMEMO.en.DLL)
+// UTF-8 (with BOM). String IDs are in lang/evlang.h, dialog IDs in evdll/evdllres.h
+// This is the default language: EvMEMO uses it when there is no DLL for the Windows display language.
+#pragma code_page(65001)
+
+#include <winres.h>
+#include "../../evdll/evdllres.h"
+#include "../../evdll/evdllres.hm"
+#include "../evlang.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION EVLANG_FILEVERSION
+ PRODUCTVERSION EVLANG_FILEVERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS EVLANG_FILEFLAGS
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "https://www.unagiworks.net"
+            VALUE "CompanyName", "UnagiWORKS"
+            VALUE "FileDescription", "EvMEMO English resources"
+            VALUE "FileVersion", EVLANG_FILEVERSION_STR
+            VALUE "InternalName", "EVMEMO.en"
+            VALUE "LegalCopyright", "Copyright (C) 1998 Takamasa IMAMURA [UNAGI]"
+            VALUE "OriginalFilename", "EVMEMO.en.DLL"
+            VALUE "ProductName", "EvMEMO"
+            VALUE "ProductVersion", EVLANG_FILEVERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_LANG_VERSION        "1"
+    IDS_FONT_UI             "Segoe UI"
+    IDS_FONT_EDIT           "Consolas"
+    IDS_HELP_URL            "https://www.unagiworks.net/evmemo/help2/en/"
+
+    IDS_ERR_DOUBLESTART     "EvMEMO is already running with this data file."
+    IDS_ERR_DLL             "EVMEMO.DLL is missing or does not match this version of EvMEMO."
+    IDS_ERR_FILEOPEN        "Could not open the data file.\nAnother application may be using it."
+    IDS_ERR_FILEREAD        "Could not read the data file."
+    IDS_MSG_FILECREATE      "A new data file will be created.\nAfter startup, EvMEMO stays in the system tray."
+    IDS_ERR_FILEWRITE       "Could not write the data file."
+    IDS_ERR_FILEBROKEN      "This is not an EvMEMO data file, or the file may be damaged.\n"
+    IDS_MSG_FILEVERSION     "This version of EvMEMO may not be able to handle this data file.\nIf you continue, some data, attributes or settings will be lost.\nDo you want to continue anyway?"
+    IDS_MSG_INDEXDELETE     "Delete this index?"
+    IDS_MSG_PAGEDELETE      "Delete this page?"
+    IDS_MSG_QUIT            "Exit EvMEMO?"
+    IDS_ERR_TRAYICON        "Could not add the system tray icon."
+
+    IDS_TIP_NEW             "New page (Insert)"
+    IDS_TIP_DELETE          "Delete page"
+    IDS_TIP_SEARCH          "Find (Ctrl+F)"
+    IDS_TIP_SENDTO          "Move page to another index (F4)"
+    IDS_TIP_SPIN            "Change page order"
+    IDS_TIP_WRAP            "Toggle word wrap"
+
+    IDS_MENU_SETTING        "&Settings..."
+    IDS_MENU_HELP           "Online &Help...\tF1"
+    IDS_MENU_ABOUT          "&About EvMEMO..."
+    IDS_MENU_EXIT           "E&xit"
+    IDS_MENU_INDEXNEW       "New index\tShift+Ins"
+    IDS_MENU_INDEXDELETE    "Delete index\tShift+Del"
+    IDS_MENU_INDEXRENAME    "Rename index\tF2"
+    IDS_MENU_NEWPAGE        "New page\tIns"
+    IDS_MENU_DELETEPAGE     "Delete page\tDel"
+
+    IDS_NEW_INDEX           "NewINDEX-%c"
+    IDS_NEW_PAGE            "NewPAGE-%02d"
+
+    IDS_ABOUT_CREDIT        "Ultra-lightweight resident memo pad\nEvMEMO version %s\n                   for Windows\nCopyright (c) 1998-2026 Takamasa IMAMURA [UNAGI]\n                   Icon Designed by Tsuyoshi Sonoda [So]\n\nSource code is available under the MIT License."
+    IDS_ERR_NEEDHOTKEY      "If you hide the system tray icon,\nyou must set a hotkey."
+    IDS_MSG_NOTFOUND        "Cannot find ""%s""."
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 221, 128
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About EvMEMO"
+FONT 9, "Segoe UI", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",1,154,107,57,15
+    ICON            IDI_EVMEMO_DLL,IDD_ABOUT_LOGO,6,11,20,20
+    LTEXT           "",IDD_ABOUT_CREDIT,30,10,190,56
+    ICON            IDI_UNAGIWORKS_DLL,IDD_ABOUT_UNAGIWORKS,180,84,20,20,SS_NOTIFY,WS_EX_TRANSPARENT
+    LTEXT           "",IDC_STATIC1,84,84,96,8,SS_NOTIFY
+    LTEXT           "",IDC_STATIC3,30,66,150,8,SS_NOTIFY
+    LTEXT           "",IDC_STATIC2,84,92,97,8,SS_NOTIFY
+END
+
+IDD_SETTING DIALOGEX 0, 0, 243, 224
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "EvMEMO Settings"
+FONT 9, "Segoe UI", 0, 0, 0x1
+BEGIN
+    CONTROL         "Auto-&numbering",IDC_SEL_SERIAL,"Button",BS_AUTORADIOBUTTON | WS_GROUP,12,17,100,12,0,HIDC_SEL_SERIAL
+    CONTROL         "First &line of the page",IDC_SEL_TOPLINE,"Button",BS_AUTORADIOBUTTON,12,29,102,14,0,HIDC_SEL_TOPLINE
+    CONTROL         "Small (&1)",IDC_SEL_SMLFONT,"Button",BS_AUTORADIOBUTTON | WS_GROUP,12,62,46,10,0,HIDC_SEL_SMLFONT
+    CONTROL         "Medium (&2)",IDC_SEL_MIDFONT,"Button",BS_AUTORADIOBUTTON,12,74,48,10,0,HIDC_SEL_MIDFONT
+    CONTROL         "Large (&3)",IDC_SEL_BIGFONT,"Button",BS_AUTORADIOBUTTON,12,86,46,10,0,HIDC_SEL_BIGFONT
+    CONTROL         "&Custom",IDC_SEL_CUSTOMFONT,"Button",BS_AUTORADIOBUTTON,62,62,50,10,0,HIDC_SEL_CUSTOMFONT
+    PUSHBUTTON      "&Font...",IDC_BUT_SELFONT,62,77,48,14,WS_GROUP,0,HIDC_BUT_SELFONT
+    CONTROL         "Close with &Esc key",IDC_CHK_ESCEND,"Button",BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,120,13,115,12,0,HIDC_CHK_ESCEND
+    CONTROL         "Automatic &IME control",IDC_CHK_IMECONTROL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,26,115,12,0,HIDC_CHK_IMECONTROL
+    CONTROL         "&Always on top",IDC_CHK_ALWAYTOP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,39,115,12,0,HIDC_CHK_ALWAYTOP
+    CONTROL         "O&paque while active",IDC_CHK_OPAQUEACTIVE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,130,51,105,12,0,HIDC_CHK_OPAQUEACTIVE
+    CONTROL         "Exit &when closed",IDC_CHK_NOSTAYMODE,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,64,115,12,0,HIDC_CHK_NOSTAYMODE
+    CONTROL         "Hide system &tray icon",IDC_CHK_ICONNOTEXIST,"Button",BS_AUTOCHECKBOX | BS_MULTILINE | WS_TABSTOP,120,77,115,18,0,HIDC_CHK_ICONNOTEXIST
+    CONTROL         "&Markdown editing assist",IDC_CHK_MARKDOWN,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,120,97,115,12,0,HIDC_CHK_MARKDOWN
+    GROUPBOX        "Tab width",IDC_STATIC,7,111,229,25
+    CONTROL         "2 characters",IDC_SEL_TAB2,"Button",BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,20,122,60,10,0,HIDC_SEL_TAB2
+    CONTROL         "4 characters",IDC_SEL_TAB4,"Button",BS_AUTORADIOBUTTON,92,122,60,10,0,HIDC_SEL_TAB4
+    CONTROL         "8 characters",IDC_SEL_TAB8,"Button",BS_AUTORADIOBUTTON,164,122,60,10,0,HIDC_SEL_TAB8
+    CONTROL         "HotKey1",IDC_HOTKEY,"msctls_hotkey32",WS_BORDER | WS_GROUP | WS_TABSTOP,64,169,98,15,0,HIDC_HOTKEY
+    DEFPUSHBUTTON   "OK",IDOK,132,203,50,14,WS_GROUP
+    PUSHBUTTON      "Cancel",IDCANCEL,187,203,50,14
+    PUSHBUTTON      "Restore &defaults",IDC_BUT_DEFAULT,171,168,66,16,WS_GROUP
+    RTEXT           "&Hotkey",IDC_STATIC,7,173,49,8
+    LTEXT           "This hotkey is already in use",IDC_HOTKEY_WARN,64,187,120,8,NOT WS_VISIBLE
+    GROUPBOX        "Untitled pages",IDC_STATIC,7,6,109,41
+    GROUPBOX        "Font size",IDC_STATIC,7,51,109,52
+    CONTROL         "",IDC_SLIDER1,"msctls_trackbar32",TBS_AUTOTICKS | WS_TABSTOP,63,141,173,23
+    RTEXT           "Opacity",IDC_STATIC,7,148,44,8
+END
+
+IDD_SEARCH DIALOGEX 0, 0, 232, 47
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Find"
+FONT 9, "Segoe UI", 0, 0, 0x1
+BEGIN
+    LTEXT           "&Find what:",IDC_STATIC,7,9,40,8
+    EDITTEXT        IDC_SEARCH_TEXT,50,7,175,13,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Find &Next",IDOK,57,26,54,14
+    PUSHBUTTON      "Find &Previous",IDC_SEARCH_PREV,115,26,54,14
+    PUSHBUTTON      "Close",IDCANCEL,173,26,52,14
+END

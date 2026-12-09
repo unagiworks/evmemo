@@ -1,0 +1,9 @@
+LIBRARY EVMEMO
+
+EXPORTS
+	DLLversion	@1
+	DialogAbout	@2
+	DialogSetting	@3
+	DialogSearch	@4
+	SearchNext	@5
+	SetLangModule	@6

@@ -1,0 +1,465 @@
+<p>EvMEMO Version 2.00 のオンラインヘルプです。</p>
+<p lang="en"><a href="https://www.unagiworks.net/evmemo/help2/en/">English</a></p>
+
+<h2 id="toc">目次</h2>
+<ul>
+<li><a href="#install">インストール</a></li>
+<li><a href="#start">起動</a></li>
+<li><a href="#screen">画面構成</a></li>
+<li><a href="#mouse">操作方法（マウス）</a></li>
+<li><a href="#keyboard">操作方法（キーボード）</a></li>
+<li><a href="#input">入力を助ける機能</a></li>
+<li><a href="#search">検索</a></li>
+<li><a href="#url">URL を開く</a></li>
+<li><a href="#easymove">ウィンドウ位置簡易移動機能</a></li>
+<li><a href="#datetime">現在日時貼り付け機能</a></li>
+<li><a href="#exit">終了</a></li>
+<li><a href="#menu">メニュー</a></li>
+<li><a href="#settings">設定ダイアログ</a></li>
+<li><a href="#save">ファイルを保存するタイミングについて</a></li>
+<li><a href="#datafile">データファイルについて</a></li>
+<li><a href="#datapath">指定したフォルダーへデータファイルを置く</a></li>
+<li><a href="#multi">例外的な二重起動の許可</a></li>
+<li><a href="#errors">エラーメッセージ</a></li>
+</ul>
+
+<h2 id="install">インストール</h2>
+<p>配布アーカイブには、32bit 版（x86）、64bit 版（x64）、ARM64 版の 3 つのフォルダーが入っています。お使いの Windows に合ったフォルダーを 1 つ選び、その中の EVMEMO.EXE、EVMEMO.DLL と言語ファイル（EVMEMO.en.DLL、EVMEMO.ja.DLL）を同じフォルダーへコピーしてください。</p>
+<p>コピー先は、書き込みのできるフォルダーにしてください。データファイル（EVMEMO.DAT）とバックアップが、EVMEMO.EXE と同じフォルダーに作られるためです。たとえば、次のような場所です。</p>
+<ul>
+<li><code>C:\Users\&lt;ユーザープロファイル名&gt;\AppData\Local\Programs\EvMEMO</code></li>
+<li><code>C:\Tools\EvMEMO</code> のような、自分で作ったフォルダー</li>
+</ul>
+<p><code>C:\Program Files</code> の下は、管理者の権限がないと書き込めないので避けてください（データファイルだけを別のフォルダーに置く場合は、<a href="#datapath">指定したフォルダーへデータファイルを置く</a>を見てください）。</p>
+<ul>
+<li>EXE、DLL、言語ファイルは、必ず同じフォルダーに入っていたものを組み合わせてください。</li>
+<li>言語ファイルが無いと起動できません。表示する言語は Windows の表示言語で自動的に決まります（日本語のときは日本語、それ以外のときは英語）。</li>
+<li>入れ替えるときは、EvMEMO を必ず終了させておいてください。</li>
+<li>レジストリは一切書き換えません。アンインストールはファイルを削除するだけです。</li>
+</ul>
+
+<h2 id="start">起動</h2>
+<p>EvMEMO が起動すると、タスクバー通知領域へアイコンが追加されます。初めて起動したとき（データファイルを新しく作ったとき）は、ウィンドウも開きます。</p>
+<p>このアイコンを左クリックするか、起動ホットキーを押すことによってウィンドウが開きます。起動ホットキーの初期設定は <kbd>Alt</kbd>+<kbd>Z</kbd> で、<a href="#settings">設定ダイアログ</a>で変更できます。</p>
+<p>この時、ウィンドウの状態により次のような動作になります。</p>
+<table>
+<thead>
+<tr><th>ウィンドウの状態</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td>ウィンドウが閉じている</td><td>ウィンドウを開く</td></tr>
+<tr><td>ウィンドウがアクティブ</td><td>ウィンドウを閉じる</td></tr>
+<tr><td>ウィンドウが非アクティブ</td><td>最前面へ出してアクティブにする</td></tr>
+<tr><td>最小化している</td><td>ウィンドウを元に戻す</td></tr>
+</tbody>
+</table>
+<p>EvMEMO は、終了したときに開いていたインデックスと、インデックスごとに表示していたページを記憶しています。次に起動すると、そのインデックスとページが開きます。</p>
+
+<h2 id="screen">画面構成</h2>
+<p>ウィンドウは、上から順に次の部分でできています。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-main.png" alt="EvMEMO のメインウィンドウ。インデックスタブ、ページタイトル、メモ本文、ステータスバーがある" width="506" height="423" loading="lazy"><figcaption>メインウィンドウ</figcaption></figure>
+<table>
+<thead>
+<tr><th>部分</th><th>説明</th></tr>
+</thead>
+<tbody>
+<tr><td>インデックスタブ</td><td>最上部のタブです。一つのインデックスに複数のページを登録でき、メモを分類することができます。</td></tr>
+<tr><td>ページタイトル</td><td>現在のページのタイトルです。右端の下向きボタンで、そのインデックスのページ一覧を表示します。</td></tr>
+<tr><td>ボタン</td><td>ページタイトルの右に並んでいます。左から、ページの新規作成、ページの削除、検索、ページを他のインデックスへ移動、ページの順序の入れ替え（上下）です。マウスを置くと、ボタンの説明が表示されます。</td></tr>
+<tr><td>エディタ</td><td>現在のページ内容が表示され、常に編集することができます。</td></tr>
+<tr><td>ステータスバー</td><td>最下部にあります。フォーカスの位置、ページ番号、変更の有無（MODIFY）、フォントサイズ、行番号を表示します。右端に折り返しアイコンがあります。</td></tr>
+</tbody>
+</table>
+
+<h2 id="mouse">操作方法（マウス）</h2>
+
+<h3 id="mouse-index">インデックスタブ</h3>
+<p>インデックスはタブを左クリックすることで選択することができます。タブをダブルクリックすると、インデックス名を変更できます（<kbd>F2</kbd> と同じ）。</p>
+<p>インデックスタブを右クリックすると次のようなメニューが現れます。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-indexmenu.png" alt="インデックスタブを右クリックして開いたメニュー" width="242" height="120" loading="lazy"><figcaption>インデックスタブの右クリックメニュー</figcaption></figure>
+<table>
+<thead>
+<tr><th>メニュー項目</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td>インデックスの新規作成</td><td>その位置に新しいインデックスを作成する</td></tr>
+<tr><td>インデックスの削除</td><td>そのインデックスを削除する</td></tr>
+<tr><td>インデックス名の変更</td><td>インデックスの名前を変更する</td></tr>
+<tr><td>ページの新規作成</td><td>そのインデックスに新しいページを追加する</td></tr>
+<tr><td>ページの削除</td><td>現在のページを削除する</td></tr>
+</tbody>
+</table>
+<ul>
+<li>インデックスを一番右端に新規作成したい場合には、タブの無い部分で右クリックしてください。</li>
+<li>インデックスの順序を入れ替えるには、インデックスタブをドラッグして、移動先へドロップしてください。</li>
+</ul>
+
+<h3 id="mouse-page">ページタイトルとボタン</h3>
+<p>ページタイトルの右にある下向きボタンを押すと、そのインデックスに含まれるすべてのページタイトルがドロップダウンします。ここでページを選択することができます。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-pagelist.png" alt="ページタイトルの欄を開き、インデックス内のページが一覧表示されている" width="506" height="423" loading="lazy"><figcaption>ページ一覧のドロップダウン</figcaption></figure>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-buttons.png" alt="ページタイトルの欄と、その右に並ぶ 5 つのボタン" width="506" height="28" loading="lazy"><figcaption>ページタイトルとボタン（左から、新規作成・削除・検索・他のインデックスへ移動・順序の入れ替え）</figcaption></figure>
+<table>
+<thead>
+<tr><th>ボタン</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td>ページの新規作成</td><td>現在のインデックスに新しいページを作成します。新しいページのタイトルの決め方は、<a href="#settings">設定ダイアログ</a>の「空タイトル解決方法」によります。</td></tr>
+<tr><td>ページの削除</td><td>現在表示されているページを削除します。</td></tr>
+<tr><td>検索</td><td>検索ダイアログを開きます（<kbd>Ctrl</kbd>+<kbd>F</kbd> と同じ）。（<a href="#search">検索</a>）</td></tr>
+<tr><td>ページを他のインデックスへ移動</td><td>クリックすると、インデックスをリストアップしたメニューが現れますので、移動先のインデックスを選択してください。</td></tr>
+<tr><td>ページの順序の入れ替え（上下）</td><td>ページの順序を上下方向へ入れ替えます。</td></tr>
+</tbody>
+</table>
+
+<h3 id="mouse-wrap">折り返しアイコン</h3>
+<p>ステータスバーの右端にあるアイコンで、エディタの折り返しモードを切り替えます。</p>
+<table>
+<thead>
+<tr><th>モード</th><th>説明</th></tr>
+</thead>
+<tbody>
+<tr><td>折り返しあり</td><td>テキストを右端で折り返すモード</td></tr>
+<tr><td>折り返しなし</td><td>テキストを右端で折り返さずに、右方向へまっすぐ伸びるモード</td></tr>
+</tbody>
+</table>
+<p>このアイコンは、クリックすることで交互に切り替えることができます。折り返しモードの状態は、ページ毎に記憶されます。</p>
+
+<h3 id="mouse-edit">エディタ</h3>
+<ul>
+<li>メモ中の URL をクリックすると、ブラウザーで開きます。（<a href="#url">URL を開く</a>）</li>
+<li>チェックボックス（<code>- [ ]</code>）の <code>[ ]</code> の部分をクリックすると、チェックを付けたり外したりできます。（<a href="#input">入力を助ける機能</a>）</li>
+</ul>
+
+<h2 id="keyboard">操作方法（キーボード）</h2>
+<p>EvMEMO は、キーボードで操作することを基本として設計されています。次の操作を覚えることで快適に操作できます。</p>
+<p>基本的に、どこにフォーカスがあろうと、<kbd>Esc</kbd> キーを押すことで、インデックスタブにフォーカスが移動します。ただし、<a href="#settings">設定ダイアログ</a>の「ESCキーで閉じる」オプションが ON の場合は、<kbd>Esc</kbd> キーでウィンドウが閉じます。</p>
+
+<h3 id="key-common">共通動作</h3>
+<table>
+<thead>
+<tr><th>キー</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>F1</kbd></td><td>オンラインヘルプ（このページ）を開く</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td><a href="#search">検索</a>ダイアログを開く</td></tr>
+<tr><td><kbd>F3</kbd></td><td>次を検索</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>F3</kbd></td><td>前を検索</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd></td><td>フォントサイズ切替</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>-</kbd></td><td>フォントサイズ切替（逆順）</td></tr>
+<tr><td><kbd>F4</kbd></td><td>ページを他のインデックスへ移動</td></tr>
+<tr><td><kbd>Ins</kbd></td><td>ページを新規作成</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>インデックスタブへフォーカスを移動（又はウィンドウを閉じる）</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>選択インデックスを変更</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd></td><td>選択インデックスを変更</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>PageDown</kbd> / <kbd>Ctrl</kbd>+<kbd>PageUp</kbd></td><td>選択ページを変更</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>Alt</kbd>+<kbd>↓</kbd></td><td>選択ページを変更</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></td><td><a href="#easymove">ウィンドウ位置簡易移動</a></td></tr>
+</tbody>
+</table>
+<p>Version 1.x にあった <kbd>Ctrl</kbd>+<kbd>Enter</kbd> による折り返しモードの変更は、Version 2.00 で廃止しました。また、Version 1.x で <kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> に割り当てていたフォントサイズの切り替えは、<kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> に移しました。</p>
+
+<h3 id="key-index">インデックスタブにフォーカスがある場合</h3>
+<table>
+<thead>
+<tr><th>キー</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>選択インデックスを変更</td></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>選択ページを変更（同時にページリストがドロップダウンします）</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>次のコントロールへフォーカスを移動</td></tr>
+<tr><td><kbd>Del</kbd></td><td>現在選択されているページを削除</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Ins</kbd></td><td>インデックスを新規作成</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Del</kbd></td><td>インデックスを削除</td></tr>
+<tr><td><kbd>F2</kbd></td><td>インデックス名の変更</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>そのページを選択し、エディタ部分へフォーカスを移す</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>←</kbd> / <kbd>Ctrl</kbd>+<kbd>→</kbd></td><td>現在選択されているインデックスの位置を移動</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>↓</kbd></td><td>現在選択されているページの位置を移動</td></tr>
+</tbody>
+</table>
+
+<h3 id="key-title">ページタイトルにフォーカスがある場合</h3>
+<table>
+<thead>
+<tr><th>キー</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>Enter</kbd></td><td>エディタ部分へフォーカスを移す</td></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>次 / 前のコントロールへフォーカスを移動</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>↑</kbd> / <kbd>Ctrl</kbd>+<kbd>↓</kbd></td><td>現在選択されているページの位置を移動</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><a href="#datetime">現在日時貼り付け</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><a href="#datetime">現在日付貼り付け</a></td></tr>
+</tbody>
+</table>
+
+<h3 id="key-edit">エディタにフォーカスがある場合</h3>
+<p>Windows のエディットコントロールでの基本的な操作が可能です。</p>
+<table>
+<thead>
+<tr><th>キー</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>全文選択</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>元に戻す</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>Shift</kbd>+<kbd>Del</kbd></td><td>切り取り</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>コピー</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>Shift</kbd>+<kbd>Ins</kbd></td><td>貼り付け</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><a href="#datetime">現在日時貼り付け</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><a href="#datetime">現在日付貼り付け</a></td></tr>
+<tr><td><kbd>Tab</kbd></td><td>TAB 文字を入力</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>ページタイトルへフォーカスを移動</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>改行（字下げや行頭の記号を次の行へ引き継ぎます）</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>行頭の記号を付けずに改行</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>チェックボックスの行で、チェックを付ける / 外す</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>カーソル位置の URL を開く</td></tr>
+</tbody>
+</table>
+
+<h2 id="input">入力を助ける機能</h2>
+
+<h3 id="autoindent">字下げの維持</h3>
+<p>スペースや TAB で字下げした行で <kbd>Enter</kbd> を押すと、次の行も同じ字下げで始まります。</p>
+<p>字下げだけで何も書いていない行で <kbd>Enter</kbd> を押すと、その行の字下げを消して、字下げを終えます（改行はしません）。</p>
+<p>この機能は、Markdown 入力補助の設定に関係なく働きます。</p>
+
+<h3 id="markdown">Markdown 入力補助</h3>
+<p>次のような行で <kbd>Enter</kbd> を押すと、改行と一緒に、次の行の行頭に同じ記号を自動で入力します。字下げもそのまま引き継ぎます。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-markdown.png" alt="チェックボックス、番号付きリスト、字下げしたリストを書いたメモ" width="506" height="423" loading="lazy"><figcaption>チェックボックス・番号付きリスト・字下げしたリストの例</figcaption></figure>
+<table>
+<thead>
+<tr><th>種類</th><th>行頭の書き方</th><th>次の行に入力されるもの</th></tr>
+</thead>
+<tbody>
+<tr><td>リスト</td><td><code>- </code>　<code>* </code>　<code>+ </code></td><td>同じ記号</td></tr>
+<tr><td>チェックボックス</td><td><code>- [ ] </code>　<code>- [x] </code></td><td><code>- [ ] </code>（チェックなし）</td></tr>
+<tr><td>番号付きリスト</td><td><code>1. </code>　<code>a. </code>　<code>A. </code></td><td>次の番号や文字（<code>2. </code>　<code>b. </code>　<code>B. </code>）</td></tr>
+<tr><td>引用</td><td><code>&gt; </code></td><td>同じ記号</td></tr>
+</tbody>
+</table>
+<ul>
+<li>記号だけで本文が空の行で <kbd>Enter</kbd> を押すと、記号を消してリストを終えます（改行はしません）。</li>
+<li><kbd>Shift</kbd>+<kbd>Enter</kbd> を押すと、記号を付けずに改行します。</li>
+<li>この機能は、<a href="#settings">設定ダイアログ</a>の「Markdown入力補助」でオン / オフできます。初期設定はオンです。</li>
+</ul>
+<p>EvMEMO は Markdown を整形して表示するわけではありません。書いた記号はそのまま表示されます。</p>
+
+<h3 id="checkbox">チェックボックス</h3>
+<p><code>- [ ] </code> で始まる行は、チェックボックスとして扱われます。次のどちらかの操作で、<code>[ ]</code>（チェックなし）と <code>[x]</code>（チェックあり）が切り替わります。</p>
+<ul>
+<li><code>[ ]</code> の部分をマウスでクリックする</li>
+<li>その行にカーソルを置いて <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押す</li>
+</ul>
+<p>この機能は、Markdown 入力補助がオンのときに働きます。</p>
+
+<h3 id="tabwidth">TAB の表示幅</h3>
+<p>TAB の表示幅は、<a href="#settings">設定ダイアログ</a>の「TAB幅」で 2 / 4 / 8 文字から選べます。初期設定は 8 文字です。</p>
+
+<h3 id="paste">貼り付けたときの改行</h3>
+<p>Microsoft Teams など、改行が LF だけのテキストをコピーするアプリケーションもあります。EvMEMO は貼り付けるときに改行を CRLF に変換するので、こうしたテキストも元のとおりに改行されて入ります。</p>
+<p>ページタイトルやインデックス名の入力欄に改行を含むテキストを貼り付けると、最初の改行の手前までが入ります。</p>
+
+<h2 id="search">検索</h2>
+<p>すべてのインデックスのすべてのページから、文字列を探します。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-search.png" alt="検索ダイアログで「報告書」を探し、見つかったページの該当箇所が選択されている" width="506" height="553" loading="lazy"><figcaption>検索ダイアログと、見つかった箇所</figcaption></figure>
+<ol>
+<li><kbd>Ctrl</kbd>+<kbd>F</kbd> を押すか、検索ボタン（虫めがね）を押して、検索ダイアログを開きます。</li>
+<li>「検索する文字列」に探したい文字列を入力し、「次を検索」（<kbd>Enter</kbd>）または「前を検索」を押します。</li>
+<li>見つかると、そのページに切り替わり、見つかった文字列が選択されます。</li>
+<li>「閉じる」（<kbd>Esc</kbd>）でダイアログを閉じます。見つかっていれば、そのままその場所から書き始められます。</li>
+</ol>
+<p>ダイアログを閉じたあとも、<kbd>F3</kbd> で次を、<kbd>Shift</kbd>+<kbd>F3</kbd> で前を、同じ文字列で探せます。まだ何も探していないときは、検索ダイアログが開きます。</p>
+<ul>
+<li>探すのはページの本文です。ページタイトルやインデックス名は対象になりません。</li>
+<li>大文字と小文字、全角と半角は区別しません。</li>
+<li>表示中のページのカーソル位置から探し始め、最後のページまで探したら先頭のページへ戻って続けます。</li>
+<li>文字列を選択した状態でダイアログを開くと、その文字列が「検索する文字列」に入ります。選択していなければ、前回探した文字列が入ります。</li>
+<li>検索ダイアログは、EvMEMO のウィンドウのすぐ下（入らなければすぐ上）に表示されます。</li>
+<li>見つからなかったときは、「「○○」は見つかりませんでした。」と表示されます。</li>
+<li>置換の機能はありません。</li>
+</ul>
+
+<h2 id="url">URL を開く</h2>
+<p>メモ中の <code>http://</code> または <code>https://</code> で始まる URL は、青色＋下線で表示されます。次のどちらかの操作で、既定のブラウザーで開きます。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-url.png" alt="URL が青色と下線で表示されたメモ" width="506" height="423" loading="lazy"><figcaption>URL の表示</figcaption></figure>
+<ul>
+<li>URL をマウスでクリックする</li>
+<li>URL の上にカーソルを置いて <kbd>Alt</kbd>+<kbd>Enter</kbd> を押す</li>
+</ul>
+<ul>
+<li>URL の一部を範囲選択するためにドラッグした場合は、開きません。</li>
+<li>URL の末尾に続く句読点（<code>.</code> <code>,</code> など）は、URL に含めません。</li>
+<li>URL の色は、Windows のハイパーリンクの色に従います。</li>
+<li>URL の上で右クリックすると、URL 全体が選択された状態でメニューが開きます。「コピー」を選ぶと URL をコピーできます。</li>
+</ul>
+
+<h2 id="easymove">ウィンドウ位置簡易移動機能</h2>
+<p>ウィンドウの位置を移動したいが、マウスに手を持っていきたくない場合に、キー操作だけでウィンドウを一発で退かすことができる機能です。</p>
+<p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+矢印キーで、ウィンドウ位置を簡単に移動できます。複数のディスプレイを使っているときは、ウィンドウがあるディスプレイの端へ寄せます。</p>
+<p>動作については、実際に操作してみてください。</p>
+
+<h2 id="datetime">現在日時貼り付け機能</h2>
+<p>現在の日付や時刻をメモに入力する機能です。エディタとページタイトルの欄で使えます。</p>
+<table>
+<thead>
+<tr><th>キー</th><th>入力されるもの</th></tr>
+</thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>日付＋時刻</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>日付</td></tr>
+</tbody>
+</table>
+<p>日付や時刻のフォーマットは、Windows の設定によります。「設定」→「時刻と言語」→「言語と地域」の「地域設定」にある形式のうち、日付は「短い形式」、時刻は「長い形式」が採用されます。</p>
+<ul>
+<li>入力した日付や時刻のあとには、空白が 1 つ付きます。</li>
+<li>文字列を選択しているときは、選択した部分を置き換えます。</li>
+<li>ページタイトルは 127 文字までです。入力すると 127 文字を超えるときは、何も入力されません。</li>
+</ul>
+
+<h2 id="exit">終了</h2>
+<p>タスクバー通知領域のアイコンを右クリック（またはウィンドウのシステムメニュー）から「終了」を選んでください。常駐している場合は、常駐を解除するかどうかの確認が表示されます。</p>
+<p>ウィンドウを閉じただけでは、EvMEMO は終了せず常駐を続けます（非常駐モードの場合を除きます）。</p>
+
+<h2 id="menu">メニュー</h2>
+<p>メニューは、次の 2 つの方法で表示させることができます。</p>
+<ul>
+<li>メインウィンドウのタイトルバー左端にあるアイコンをクリックすることで表示されるシステムメニュー（ウィンドウメニュー）。タイトルバーの右クリックや、<kbd>Alt</kbd>+<kbd>Space</kbd> でも表示できます。</li>
+<li>タスクバー通知領域に追加された、EvMEMO のアイコンを右クリックすることで表示されるメニュー</li>
+</ul>
+<p><a href="#set-noicon">タスクバー通知領域へアイコンを置かない</a>設定のときは、通知領域のメニューがありません。設定を変えるときは、ウィンドウを開いてシステムメニューを使ってください。</p>
+<p>どちらのメニューにも、次の項目があります。</p>
+<table>
+<thead>
+<tr><th>メニュー項目</th><th>動作</th></tr>
+</thead>
+<tbody>
+<tr><td>設定</td><td><a href="#settings">設定ダイアログ</a>を開く</td></tr>
+<tr><td>オンラインヘルプ</td><td>このページを開く（<kbd>F1</kbd>）</td></tr>
+<tr><td>バージョン情報</td><td>バージョン情報を表示する</td></tr>
+<tr><td>終了</td><td>EvMEMO を終了する</td></tr>
+</tbody>
+</table>
+
+<h2 id="settings">設定ダイアログ</h2>
+<p><a href="#menu">メニュー</a>の「設定」から開きます。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-settings.png" alt="EvMEMO の設定ダイアログ。フォントサイズ、ホットキー、Markdown 入力補助などの設定項目が並ぶ" width="397" height="478" loading="lazy"><figcaption>設定ダイアログ（初期設定の状態）</figcaption></figure>
+
+<h3 id="set-title">空タイトル解決方法</h3>
+<table>
+<thead>
+<tr><th>選択肢</th><th>説明</th></tr>
+</thead>
+<tbody>
+<tr><td>連番</td><td>新規ページのタイトルを NewPAGE-01, 02, 03 … と自動的に割り振ります。</td></tr>
+<tr><td>本文一行目から取得</td><td>新規ページのタイトルは、ページの確定時に本文の一行目から取得します。前後の空白は取り除きます。</td></tr>
+</tbody>
+</table>
+
+<h3 id="set-font">フォントサイズ</h3>
+<p>ご利用になっているディスプレイの解像度が高く、文字が小さくて読みにくいという場合に用います。小・中・大の三段階のフォントサイズから選ぶか、カスタマイズで自由に設定することができます。</p>
+<p>小・中・大では、BIZ UDゴシック（英語で表示しているときは Consolas）を使います。</p>
+<p>自由にフォントを選びたい場合には、「カスタマイズ」を選択した後、「フォント」ボタンを押してフォントを選んでください。まだフォントを選んでいないときは、「中」と同じ大きさで表示します。</p>
+<p>現在のフォントサイズは、ステータスバーに S（小）、M（中）、L（大）、U（カスタマイズ）として表示されます。<kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> でも切り替えられます（テンキーの <kbd>+</kbd> / <kbd>-</kbd> も使えます）。</p>
+
+<h3 id="set-esc">ESCキーで閉じる</h3>
+<p><kbd>Esc</kbd> キーでウィンドウを即座に閉じるようにします。非常駐モードに設定されていると、即座に終了となります。</p>
+
+<h3 id="set-ime">IME自動制御</h3>
+<p>ウィンドウがアクティブになると IME をオンにし、非アクティブになるとオフにします。</p>
+
+<h3 id="set-top">常に手前に表示</h3>
+<p>ウィンドウを常に手前に表示するようにします。他のウィンドウに隠れなくなります。</p>
+<p>オンにすると、その下の「アクティブ時は不透明」を選べるようになります。これをオンにすると、<a href="#set-transparent">不透明度</a>を下げていても、ウィンドウがアクティブな間は不透明で表示します。他のウィンドウで作業している間は透けて見え、メモをとるときは見やすくなります。初期設定はオフです。</p>
+
+<h3 id="set-nostay">非常駐モード</h3>
+<p>非常駐モードに設定します。ウィンドウを閉じると EvMEMO が終了するようになります。EvMEMO を常駐させずに利用したい場合に用います。</p>
+
+<h3 id="set-noicon">タスクバー通知領域へアイコンを置かない</h3>
+<p>常駐時、タスクバー通知領域にアイコンを追加しません。タスクバー通知領域がアイコンで溢れてしまうと困る場合等に用います。</p>
+<ul>
+<li>必ずホットキーを指定する必要があります。</li>
+<li>この設定の場合、ウィンドウを閉じても隠れずに最小化され、タスクバーに表示されます。</li>
+<li>設定ダイアログは、ウィンドウの<a href="#menu">システムメニュー</a>から開きます。</li>
+</ul>
+
+<h3 id="set-markdown">Markdown入力補助</h3>
+<p><a href="#markdown">Markdown 入力補助</a>と<a href="#checkbox">チェックボックス</a>の切り替えをオン / オフします。初期設定はオンです。</p>
+
+<h3 id="set-tab">TAB幅</h3>
+<p>TAB の表示幅を 2文字 / 4文字 / 8文字 から選びます。初期設定は 8文字です。</p>
+
+<h3 id="set-transparent">不透明度</h3>
+<p>スライダーで、ウィンドウの不透明度を調整します。ウィンドウを透かして、下にある他のウィンドウを見ながらメモをとることができます。</p>
+
+<h3 id="set-hotkey">起動ホットキー</h3>
+<p>EvMEMO のウィンドウを開くために使うホットキーを指定します。初期設定は <kbd>Alt</kbd>+<kbd>Z</kbd> です。入力欄にフォーカスを置いて、実際にホットキーにしたいキーを押すことで設定することができます。</p>
+<p>指定したキーを他のアプリケーションがすでにホットキーとして使っていると、入力欄の下に赤い文字で「ホットキーが競合しています」と表示されます。このままでは EvMEMO をホットキーで開けないので、別のキーを指定してください。</p>
+<ul>
+<li>他のアプリケーションが使っているキーは、Windows がそのアプリケーションへ渡してしまうため、入力欄に打ち込めないことがあります（入力欄は「なし」になります）。そのときも、別のキーを指定してください。</li>
+</ul>
+
+<h3 id="set-default">初期設定に戻す</h3>
+<p>ダイアログの設定をすべて初期値に戻します。</p>
+
+<h2 id="save">ファイルを保存するタイミングについて</h2>
+<p>メモの内容を変更すると、ステータスバーに "MODIFY" と表示されます。この時、ウィンドウを閉じる操作を行うとメモデータはファイルに保存されます。</p>
+<figure><img src="https://www.unagiworks.net/wp-content/uploads/2026/11/evmemo-statusbar-modify.png" alt="MODIFY と表示されたステータスバー" width="506" height="31" loading="lazy"><figcaption>変更があるときのステータスバー</figcaption></figure>
+<p>メモを変更してもウィンドウを開いたままの状態にしておくと、システムがハングアップした時にその変更が保存されないことになりますのでご注意ください。</p>
+<p>Windows をシャットダウンまたはサインアウトするときにも、メモデータは保存されます。</p>
+
+<h2 id="datafile">データファイルについて</h2>
+<p>メモは、1 つのデータファイル（EVMEMO.DAT）に保存されます。通常は、EVMEMO.EXE と同じフォルダーに作られます。</p>
+
+<h3 id="data-format">形式と互換性</h3>
+<ul>
+<li>Version 2.00 のデータファイルは Unicode（UTF-16）で保存されます。</li>
+<li>Version 1.41 以前のデータファイルは、そのまま読み込めます。保存すると Version 2.00 の形式になります。</li>
+<li>Version 2.00 で保存したデータファイルは、Version 1.41 以前では読み込めません。以前のバージョンへ戻す可能性がある場合は、先にデータファイルのコピーをとっておいてください。</li>
+</ul>
+
+<h3 id="data-lock">起動中のロック</h3>
+<p>EvMEMO の起動中は、データファイルをロックします。他のアプリケーションから、データファイルを変更・削除・名前変更することはできません。読み取りやコピーは可能です。</p>
+
+<h3 id="data-backup">バックアップ</h3>
+<p>EvMEMO は起動するたびに、データファイルを読み込む前に、そのコピーをバックアップとして作ります。バックアップは、データファイルの拡張子を .BAK に変えた名前（EVMEMO.BAK）で、同じフォルダーに置かれます。以前のバックアップは上書きされます。</p>
+<p>データファイルが壊れてしまった場合は、次の手順でバックアップから戻してください。</p>
+<ol>
+<li>EvMEMO を終了します。</li>
+<li>壊れた EVMEMO.DAT を、別の名前に変えるか別の場所へ移します。</li>
+<li>EVMEMO.BAK の名前を EVMEMO.DAT に変えます。</li>
+<li>EvMEMO を起動します。</li>
+</ol>
+<p>バックアップは起動のたびに上書きされます。データファイルがおかしいと気付いたら、EvMEMO を起動し直す前に、上の手順を行ってください。起動し直すと、壊れた内容でバックアップが上書きされてしまいます。</p>
+
+<h2 id="datapath">指定したフォルダーへデータファイルを置く</h2>
+<p>通常、データファイルは EvMEMO の実行ファイルが置かれているフォルダーに作られます。起動時のコマンドラインとして、データファイルのフルパスを指定することによって、好きなフォルダーにデータファイルを置くことが可能です。</p>
+<p>パスに空白が含まれる場合は、ダブルクォーテーション（<code>"</code>）で囲んでください。</p>
+<pre>EVMEMO.EXE "D:\My Data\MEMO.DAT"</pre>
+<p>実行ファイルとデータファイルのドライブを分けているような人向けの機能です。</p>
+
+<h2 id="multi">例外的な二重起動の許可</h2>
+<p>通常、EvMEMO は二重起動はできません。ただし、読み込まれるデータファイルへのパスが異なる場合は、例外的に起動することができるようになっています。これによって、複数の EvMEMO でデータファイルを使い分けることができます。</p>
+<p>それぞれのデータファイルのホットキーを変えておきましょう。</p>
+<p>実行ファイルの名前を変えると、データファイルの名前もそれに合わせて変わります（MEMO.EXE なら MEMO.DAT）。EVMEMO.EXE を別の名前でコピーして同じフォルダーに置けば、それぞれが別のデータファイルを使います。</p>
+<p>EVMEMO.DLL と言語ファイルは、実行ファイルと同じ名前のもの（MEMO.DLL、MEMO.ja.DLL など）があればそれを使い、無ければ EVMEMO.DLL、EVMEMO.ja.DLL などを使います。名前を変えるのは実行ファイルだけで構いません。</p>
+
+<h2 id="errors">エラーメッセージ</h2>
+<p>エラーメッセージには次のようなものがあります。</p>
+<table>
+<thead>
+<tr><th>メッセージ</th><th>説明</th></tr>
+</thead>
+<tbody>
+<tr><td>二重起動できません。</td><td>既に同じデータファイルで EvMEMO が起動しています。</td></tr>
+<tr><td>DLLが正しくインストールされていません。</td><td>EVMEMO.DLL が EVMEMO.EXE と同じフォルダーに無いか、バージョンが合っていません。配布アーカイブの同じフォルダーに入っていた EXE と DLL を、組み合わせて置いてください。</td></tr>
+<tr><td>The language file (EVMEMO.en.DLL) is missing or does not match this version of EvMEMO.</td><td>言語ファイルが EVMEMO.EXE と同じフォルダーに無いか、バージョンが合っていません（言語ファイルが読めないので、英語で表示されます）。配布アーカイブの同じフォルダーに入っていた言語ファイルを置いてください。</td></tr>
+<tr><td>データファイルを開けませんでした。<br>他のアプリケーションが使用中の可能性があります。</td><td>データファイルを他のアプリケーションが開いているため、ロックできませんでした。そのアプリケーションを閉じてから「再試行」を押してください。</td></tr>
+<tr><td>データファイルを読み込めませんでした。</td><td>データファイルの読み込みに失敗した場合に表示されます。「再試行」でもう一度読み込み、「キャンセル」で起動をやめます（データファイルには書き込みません）。ファイルが破損していないか確認してください。</td></tr>
+<tr><td>データファイルが間違っているか壊れている可能性があります。</td><td>指定されたファイルが EvMEMO のデータファイルではないか、内容が壊れています。壊れている場合は、<a href="#data-backup">バックアップ</a>から戻してください。</td></tr>
+<tr><td>このバージョンのEvMEMOでは、このデータファイルを処理できない可能性があります。</td><td>より新しいバージョンの EvMEMO で保存されたデータファイルです。このまま進めると、一部のデータや設定が失われることがあります。新しいバージョンの EvMEMO を使ってください。</td></tr>
+<tr><td>データファイルを新しく作成します。<br>起動後はタスクトレイに常駐します。</td><td>データファイルが見つからなかった場合に表示されます。初めて起動したときは、このメッセージが表示されます。「OK」でデータファイルを作って起動し、「キャンセル」で起動をやめます（データファイルは作りません）。</td></tr>
+<tr><td>データファイルを書き込めませんでした。</td><td>データファイルの保存に失敗しました。ディスクの空き容量や、フォルダーへの書き込み権限を確認してから「再試行」を押してください。終了するときに「キャンセル」を選ぶと、終了せずにそのまま起動を続けます。</td></tr>
+<tr><td>「○○」は見つかりませんでした。</td><td><a href="#search">検索</a>で、すべてのページを探しても見つかりませんでした。</td></tr>
+<tr><td>ホットキーが競合しています</td><td>設定ダイアログに表示されます。指定した起動ホットキーを、他のアプリケーションが使っています。別のキーを指定してください。（<a href="#set-hotkey">起動ホットキー</a>）</td></tr>
+<tr><td>タスクトレイアイコンが登録できませんでした。</td><td>タスクバー通知領域へアイコンを追加できませんでした。</td></tr>
+<tr><td>タスクバー通知領域にアイコンを置かない場合は、必ずホットキーを指定してください。</td><td>設定ダイアログで「タスクバー通知領域へアイコンを置かない」をオンにする場合は、起動ホットキーを指定してください。</td></tr>
+</tbody>
+</table>

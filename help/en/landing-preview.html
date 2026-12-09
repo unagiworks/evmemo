@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvMEMO (preview)</title>
+<style>
+body { max-width: 760px; margin: 2em auto; padding: 0 16px; font-family: "Segoe UI", sans-serif; line-height: 1.7; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #bbb; padding: 4px 10px; text-align: left; vertical-align: top; }
+th { background: #eee; }
+kbd { border: 1px solid #999; border-radius: 3px; padding: 0 4px; font-family: inherit; font-size: 90%; background: #f6f6f6; }
+figure { margin: 1em 0; } figure img { max-width: 100%; height: auto; border: 1px solid #ccc; } figcaption { font-size: 90%; color: #555; }
+pre, code { font-family: Consolas, "MS Gothic", monospace; } pre { background: #f6f6f6; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>EvMEMO</h1>
+<p lang="ja"><a href="https://www.unagiworks.net/evmemo/">日本語</a></p>
+
+<p>You want to jot something down the moment it comes to mind, without hunting for paper and pencil. EvMEMO was made for exactly that: an ultra-lightweight resident memo pad that is ready whenever you need it, without ever touching the mouse.</p>
+<figure><img src="../img/evmemo-main-en.png" alt="The EvMEMO main window, with index tabs, the page title, the memo text and the status bar" width="506" height="423" loading="lazy"></figure>
+<p>Its main features are:</p>
+<ul>
+<li>A hotkey opens it at any time, even while you are working in another application.</li>
+<li>Memos are loaded and saved automatically, so you can start writing as soon as it opens.</li>
+<li>The program is very small and needs no runtime DLLs such as MFC or Visual Basic.</li>
+<li>It runs comfortably even on a slow PC with little memory.</li>
+<li>Every function can be used from the keyboard alone.</li>
+<li>A simple filing system lets you find the memo you want quickly.</li>
+</ul>
+<p>It is especially recommended for:</p>
+<ul>
+<li>People who keep using an underpowered machine out of sheer affection.</li>
+<li>Hard-core users who never touch a pointing device.</li>
+<li>People who dislike keeping VB or MFC DLLs resident.</li>
+<li>People who never quite got along with sticky notes.</li>
+<li>People who spend all day at a computer.</li>
+<li>People who end up scribbling notes on their desk in a hurry.</li>
+</ul>
+
+<h2 id="download">Download</h2>
+<h3>EvMEMO for Windows Version 2.00 (2026-12-10)</h3>
+[sdm_download id="1905" fancy="0"]
+<ul>
+<li>Requirements: Windows 10 or later. The archive contains the 32-bit (x86), 64-bit (x64) and ARM64 versions.</li>
+<li>Languages: English and Japanese (chosen automatically from the Windows display language).</li>
+<li>For installation and usage, see the <a href="https://www.unagiworks.net/evmemo/help2/en/">online help</a>.</li>
+</ul>
+
+<h2 id="whatsnew">New and changed in Version 2.00</h2>
+<p>These are the main changes since 1.41. The full list is in EVMEMO.TXT in the archive (in Japanese).</p>
+<p><strong>Data files saved by 2.00 cannot be read by 1.41 or earlier.</strong> If you might go back to an earlier version, make a copy of your data file first.</p>
+<ul>
+<li>Unicode support. You can write emoji and text in any language directly.</li>
+<li>English support. EvMEMO is displayed in Japanese when the Windows display language is Japanese, and in English otherwise. (<a href="https://www.unagiworks.net/evmemo/help2/en/#install">Installation</a>)</li>
+<li>The limit of 65,535 characters per page has been removed.</li>
+<li>URLs in a memo are shown in blue and underlined, and open with a click or <kbd>Alt</kbd>+<kbd>Enter</kbd>. (<a href="https://www.unagiworks.net/evmemo/help2/en/#url">Opening URLs</a>)</li>
+<li>Right-clicking a URL selects the whole URL, so you can copy it with "Copy" on the menu. (<a href="https://www.unagiworks.net/evmemo/help2/en/#url">Opening URLs</a>)</li>
+<li>With "Always on top", the window can be made opaque only while it is active. (<a href="https://www.unagiworks.net/evmemo/help2/en/#set-top">Always on top</a>)</li>
+<li>Markdown editing assist. When you press Enter on a list line or similar, the same mark is automatically inserted at the start of the next line. (<a href="https://www.unagiworks.net/evmemo/help2/en/#input">Typing aids</a>)</li>
+<li>Pressing Enter on an indented line starts the next line with the same indentation.</li>
+<li>Check boxes (<code>- [ ]</code>) can be toggled with a click or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</li>
+<li>The tab width can be set to 2, 4 or 8 characters.</li>
+<li>The data file is locked while EvMEMO is running, and a backup is made at startup. (<a href="https://www.unagiworks.net/evmemo/help2/en/#datafile">The data file</a>)</li>
+<li>A find function that searches all pages. (<a href="https://www.unagiworks.net/evmemo/help2/en/#search">Find</a>)</li>
+<li>Changing the font size has moved from <kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> to <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd>. <kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> are now used for Find.</li>
+<li>Double-clicking an index tab lets you rename the index.</li>
+<li>The index that was open when you exited is remembered and opened at the next start.</li>
+<li>Hovering over a button shows a description of the button (tooltip).</li>
+<li>The Settings dialog warns you when the hotkey is already used by another application. (<a href="https://www.unagiworks.net/evmemo/help2/en/#set-hotkey">Hotkey</a>)</li>
+<li><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd> also insert the current date and time in the page title box. The time follows the "Long time" format in the Windows regional settings. (<a href="https://www.unagiworks.net/evmemo/help2/en/#datetime">Inserting the current date and time</a>)</li>
+<li>Text copied from applications that use LF-only line breaks, such as Microsoft Teams, now keeps its line breaks when pasted. (<a href="https://www.unagiworks.net/evmemo/help2/en/#paste">Line breaks when pasting</a>)</li>
+<li>The default editor font is now Consolas (BIZ UDGothic in Japanese), and dialogs and window parts use the standard Windows font Segoe UI (Yu Gothic UI in Japanese). (<a href="https://www.unagiworks.net/evmemo/help2/en/#set-font">Font size</a>)</li>
+<li>"Transparency" in the Settings dialog has become "Opacity". (<a href="https://www.unagiworks.net/evmemo/help2/en/#set-transparent">Opacity</a>)</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+arrow keys move the window to the edge of the display it is on. (<a href="https://www.unagiworks.net/evmemo/help2/en/#easymove">Quick window move</a>)</li>
+<li>When another application closes EvMEMO, it now saves your data before exiting.</li>
+<li>If you rename the executable, EvMEMO uses a DLL and language files with the same name. (<a href="https://www.unagiworks.net/evmemo/help2/en/#multi">Running more than one EvMEMO</a>)</li>
+<li>64-bit versions (x64 / ARM64) have been added.</li>
+<li>Toggling word wrap with <kbd>Ctrl</kbd>+<kbd>Enter</kbd> has been removed. Click the word wrap icon instead.</li>
+</ul>
+
+<h2 id="source">Source code</h2>
+<p>The source code is available under the MIT License at <a href="https://github.com/unagiworks/evmemo">https://github.com/unagiworks/evmemo</a>. Bug reports and feature requests are welcome as GitHub issues.</p>
+</body>
+</html>

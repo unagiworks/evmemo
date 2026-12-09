@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="card.c" />
+    <ClCompile Include="data.c" />
+    <ClCompile Include="edit.c" />
+    <ClCompile Include="file.c" />
+    <ClCompile Include="hotkey.c" />
+    <ClCompile Include="initialize.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="misc.c" />
+    <ClCompile Include="status.c" />
+    <ClCompile Include="taskbar.c" />
+    <ClCompile Include="url.c" />
+    <ClCompile Include="mdinput.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="card.h" />
+    <ClInclude Include="data.h" />
+    <ClInclude Include="edit.h" />
+    <ClInclude Include="evmemo.h" />
+    <ClInclude Include="file.h" />
+    <ClInclude Include="hotkey.h" />
+    <ClInclude Include="initialize.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="misc.h" />
+    <ClInclude Include="status.h" />
+    <ClInclude Include="taskbar.h" />
+    <ClInclude Include="url.h" />
+    <ClInclude Include="mdinput.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="..\version.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="movepoin.cur" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="evmemo.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="evmemo.ico" />
+  </ItemGroup>
+</Project>

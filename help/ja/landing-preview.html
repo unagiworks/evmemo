@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvMEMO (preview)</title>
+<style>
+body { max-width: 760px; margin: 2em auto; padding: 0 16px; font-family: "Yu Gothic UI", "Meiryo", sans-serif; line-height: 1.7; }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid #bbb; padding: 4px 10px; text-align: left; vertical-align: top; }
+th { background: #eee; }
+kbd { border: 1px solid #999; border-radius: 3px; padding: 0 4px; font-family: inherit; font-size: 90%; background: #f6f6f6; }
+figure { margin: 1em 0; } figure img { max-width: 100%; height: auto; border: 1px solid #ccc; } figcaption { font-size: 90%; color: #555; }
+pre, code { font-family: Consolas, "MS Gothic", monospace; } pre { background: #f6f6f6; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>EvMEMO</h1>
+<p lang="en"><a href="https://www.unagiworks.net/evmemo/en/">English</a></p>
+
+<p>思いついたらすぐメモをとりたい。あわてて紙と鉛筆を探すのはもういやだ。そんな想いから作られた、マウスに一切触れること無く、必要な時にすぐメモがとれる超小型の常駐メモです。</p>
+<figure><img src="../img/evmemo-main.png" alt="EvMEMO のメインウィンドウ。インデックスタブ、ページタイトル、メモ本文、ステータスバーがある" width="506" height="423" loading="lazy"></figure>
+<p>主に次のような特徴があります。</p>
+<ul>
+<li>他のアプリケーションを使用中でも、メモをとりたいと思ったらホットキーでいつでも起動できます。</li>
+<li>メモの読み込み、保存は自動的に行われますので、起動したらすぐにメモをとり始めることができます。</li>
+<li>プログラムサイズは非常にコンパクトで、MFC や VB 等のランタイム DLL は必要ありません。</li>
+<li>CPU が遅くてメモリーの少ない PC でも快適に動作します。</li>
+<li>キーボードだけですべての機能を操作することができます。</li>
+<li>簡単な分類機能があり、目的の書類をすばやく取り出すことができます。</li>
+</ul>
+<p>特にこんな人にお薦めです。</p>
+<ul>
+<li>非力なマシンをあふれる愛で使いつづけている人。</li>
+<li>一切、ポインティングデバイスを使わない硬派な人。</li>
+<li>VB や MFC 等の DLL を常駐させることを嫌う人。</li>
+<li>付箋紙がいまひとつ体に合わなかった人。</li>
+<li>四六時中コンピュータと向きあっている人。</li>
+<li>慌てて机にメモってしまうような人。</li>
+</ul>
+
+<h2 id="download">ダウンロード</h2>
+<h3>EvMEMO for Windows Version 2.00（2026-12-10）</h3>
+[sdm_download id="1905" fancy="0"]
+<ul>
+<li>動作環境：Windows 10 以降（32bit 版（x86）、64bit 版（x64）、ARM64 版の 3 つを同じアーカイブに入れています）</li>
+<li>表示言語：日本語、英語（Windows の表示言語で自動的に選びます）</li>
+<li>インストールのしかたと使い方は、<a href="https://www.unagiworks.net/evmemo/help2/ja/">オンラインヘルプ</a>をご覧ください。</li>
+<li><a href="https://www.unagiworks.net/evmute/help/install/#smartscreen">Windows Defender SmartScreen による警告表示について</a></li>
+</ul>
+
+<h2 id="whatsnew">Version 2.00 で追加・変更された機能</h2>
+<p>1.41 からの主な変更点です。すべての変更点は、配布アーカイブの EVMEMO.TXT にあります。</p>
+<p><strong>2.00 で保存したデータファイルは、1.41 以前のバージョンでは読み込めません。</strong>以前のバージョンに戻す可能性があるときは、先にデータファイルのコピーをとっておいてください。</p>
+<ul>
+<li>Unicode に対応しました。絵文字や各国の文字をそのまま書けます。</li>
+<li>英語に対応しました。Windows の表示言語が日本語のときは日本語で、それ以外のときは英語で表示します。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#install">インストール</a>）</li>
+<li>1 ページに入力できる文字数の上限（65,535 文字）をなくしました。</li>
+<li>メモ中の URL を青色＋下線で表示し、クリックまたは <kbd>Alt</kbd>+<kbd>Enter</kbd> で開けるようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#url">URL を開く</a>）</li>
+<li>URL の上で右クリックすると URL 全体が選択され、メニューの「コピー」でコピーできるようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#url">URL を開く</a>）</li>
+<li>「常に手前に表示」のとき、ウィンドウがアクティブな間だけ不透明にできるようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#set-top">常に手前に表示</a>）</li>
+<li>Markdown 入力補助を追加しました。リストなどの行で改行すると、次の行に同じ記号を自動で入力します。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#input">入力を助ける機能</a>）</li>
+<li>字下げした行で改行すると、次の行も同じ字下げで始まるようにしました。</li>
+<li>チェックボックス（<code>- [ ]</code>）を、クリックまたは <kbd>Ctrl</kbd>+<kbd>Enter</kbd> で切り替えられるようにしました。</li>
+<li>TAB の表示幅を 2 / 4 / 8 文字から選べるようにしました。</li>
+<li>起動中はデータファイルをロックし、起動時にバックアップを作るようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#datafile">データファイルについて</a>）</li>
+<li>全ページを対象にした検索機能を追加しました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#search">検索</a>）</li>
+<li>フォントサイズの切り替えを <kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> から <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> に変更しました。<kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> は検索に使います。</li>
+<li>インデックスタブをダブルクリックすると、インデックス名を変更できるようにしました。</li>
+<li>終了したときに開いていたインデックスを記憶し、次の起動時にそのインデックスを開くようにしました。</li>
+<li>ボタンにマウスを置くと、ボタンの説明（ツールチップ）を表示するようにしました。</li>
+<li>設定ダイアログで、起動ホットキーが他のアプリケーションと重なっているときに警告を表示するようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#set-hotkey">起動ホットキー</a>）</li>
+<li>ページタイトルの欄でも、<kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd> で現在の日時を入力できるようにしました。時刻は Windows の地域設定の「時刻（長い形式）」に従います。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#datetime">現在日時貼り付け機能</a>）</li>
+<li>Microsoft Teams など、改行が LF だけのテキストをコピーするアプリケーションから貼り付けても、改行が正しく入るようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#paste">貼り付けたときの改行</a>）</li>
+<li>本文のフォントの初期値を BIZ UDゴシックに、ダイアログとウィンドウの部品の文字を Windows 標準の Yu Gothic UI に変更しました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#set-font">フォントサイズ</a>）</li>
+<li>設定ダイアログの「透明度」を「不透明度」に変えました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#set-transparent">不透明度</a>）</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+矢印キーで、ウィンドウがあるディスプレイの端へ寄せるようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#easymove">ウィンドウ位置簡易移動機能</a>）</li>
+<li>他のアプリケーションから終了させられたときも、データを保存してから終了するようにしました。</li>
+<li>実行ファイルの名前を変えたとき、EVMEMO.DLL と言語ファイルも同じ名前のものを使うようにしました。（<a href="https://www.unagiworks.net/evmemo/help2/ja/#multi">例外的な二重起動の許可</a>）</li>
+<li>64bit 版（x64 / ARM64）を追加しました。</li>
+<li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> による折り返しモードの切り替えは廃止しました。折り返しアイコンのクリックで切り替えます。</li>
+</ul>
+
+<h2 id="source">ソースコード</h2>
+<p>ソースコードは MIT ライセンスで公開しています（<a href="https://github.com/unagiworks/evmemo">https://github.com/unagiworks/evmemo</a>）。不具合の報告や要望は、GitHub の Issue で受け付けています。</p>
+
+<h2 id="old">以前のバージョン</h2>
+<h3>EvMEMO for Windows Version 1.41（2019-01-31）</h3>
+[sdm_download id="1834" fancy="0"]
+
+<h2 id="redistribution">再配布許諾先一覧</h2>
+<ul>
+<li><a href="https://www.vector.co.jp/soft/winnt/personal/se070231.html">Vector ソフトライブラリ</a></li>
+<li><a href="https://forest.watch.impress.co.jp/library/software/evmemo/">窓の杜</a></li>
+<li>UnagiWORKS（本サイト）</li>
+</ul>
+<p>これ以外のサイトで配布されているものは、改変されているおそれがあります。</p>
+</body>
+</html>

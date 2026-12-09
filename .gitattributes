@@ -1,0 +1,8 @@
+# 改行を Git に変換させない（core.autocrlf の設定にかかわらず、コミットしたときのまま保つ）
+# ソース、rc、EVMEMO.TXT、プロジェクトのファイルは CRLF、*.md、help/、.github/ などは LF
+* -text
+
+# バイナリ
+*.ico binary
+*.cur binary
+*.png binary

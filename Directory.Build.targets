@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- すべてのプロジェクトのリンカーの PDB の名前。EXE と DLL が同じ名前（EVMEMO）で同じフォルダーに出るので、拡張子まで含めて EVMEMO.EXE.pdb / EVMEMO.DLL.pdb にする -->
+<Project>
+  <ItemDefinitionGroup>
+    <Link>
+      <ProgramDatabaseFile>$(OutDir)$(TargetFileName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

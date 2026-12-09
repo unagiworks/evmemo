@@ -1,0 +1,12 @@
+root = true
+
+# C のソースはハードタブで、タブの幅は 4（型と変数名、行末のコメントの桁もタブの幅 4 でそろえている）
+[*.{c,h}]
+indent_style = tab
+indent_size = 4
+tab_width = 4
+
+# rc はスペース 4 つでインデントする
+[*.rc]
+indent_style = space
+indent_size = 4
