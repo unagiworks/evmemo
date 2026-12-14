@@ -15,6 +15,12 @@ jobs:
   build:
     name: Build Windows (x86 / x64 / ARM64)
     runs-on: windows-latest
+    # id-token / attestations / artifact-metadata は、ビルドの来歴（artifact attestation）を作るのに使う
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     outputs:
       artifact_name: ${{ steps.stage.outputs.artifact_name }}
       zip_name: ${{ steps.stage.outputs.zip_name }}
@@ -259,6 +265,14 @@ jobs:
           path: dist/SHA256SUMS.txt
           archive: false
           if-no-files-found: error
+
+      # ビルドの来歴（SLSA build provenance）の attestation を作る。対象は SHA256SUMS.txt に載せたもの
+      # （配布 zip と、zip の中の EVMEMO.TXT、EXE、DLL）。配布 zip のハッシュは Artifact の zip のもので、
+      # Release に添付する zip と同じ。確かめ方：gh attestation verify <ファイル> -R unagiworks/evmemo
+      - name: Attest Build Provenance
+        uses: actions/attest@v4
+        with:
+          subject-checksums: dist/SHA256SUMS.txt
 
   # タグで実行したときだけ、下書きの Release を作り、配布 zip と SHA256SUMS.txt を添付する。
   # 公開（Publish）は作者が中身を確かめてから手動で行う。公開済みの Release は差し替えない

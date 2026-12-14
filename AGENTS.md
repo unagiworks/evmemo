@@ -116,6 +116,7 @@ Visual Studio 2026（v18）の MSBuild で、ソリューションをビルド�
 - リポジトリの URL は `https://github.com/unagiworks/evmemo` です。About ダイアログ（`src/evdll/evdll.c` の `aboutLink`）、`EVMEMO.TXT`（更新履歴、「ソースコードについて」、「連絡先」）、`README.md`、`CONTRIBUTING.md`（Issue の URL）、ランディングページ（`help/<言語>/evmemo-landing.html` の「ソースコード」）に載せているので、変えるときはそろえてください。
 
 - 配布 zip（`EVMM*.zip`）は、GitHub Actions のワークフロー（Build EvMEMO）で作ります。リポジトリにはコミットしません（`.gitignore` で除外）。
+- ワークフローは、`SHA256SUMS.txt` に載せたファイル（配布 zip と、zip の中の `EVMEMO.TXT`、EXE、DLL）に、ビルドの来歴の attestation（`actions/attest`）を付けます。確かめるときは `gh attestation verify <ファイル> -R unagiworks/evmemo` を使います。Release の attestation（`gh release verify`）は、Release を immutable にしているので GitHub が自動で付けます（別のものです）。
 - `.github/FUNDING.yml` で、リポジトリに Sponsor ボタンを出します（GitHub Sponsors は組織 `unagiworks` で設定済み。`custom` はランディングページの URL）。
 
 ## 外部からの協力（CONTRIBUTING.md）
