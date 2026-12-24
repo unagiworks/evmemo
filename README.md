@@ -1,5 +1,7 @@
 # EvMEMO
 
+[![Release: immutable](https://img.shields.io/badge/release-immutable-2ea44f?logo=github)](https://github.com/unagiworks/evmemo/releases/latest)
+
 ホットキーひとつで呼び出せる、Windows 用の超小型常駐メモです。
 マウスに触れずに、思いついたときにすぐメモがとれます。
 
@@ -16,6 +18,21 @@
 - リポジトリ：<https://github.com/unagiworks/evmemo>
 
 使い方と更新履歴は、[EVMEMO.TXT](EVMEMO.TXT) を見てください。
+
+## ダウンロードしたファイルの検証 / Verifying downloads
+
+[Releases](https://github.com/unagiworks/evmemo/releases) で配布している配布 zip には、次の証明（attestation）が付いています。[GitHub CLI](https://cli.github.com/)（`gh`）で検証できます。
+
+> The distribution zip files on the Releases page carry the following attestation. You can verify them with the GitHub CLI.
+
+- **Release attestations**（Immutable releases）: Release に添付されたファイルそのものであり、公開後に差し替えられていないことを証明します。
+
+```powershell
+# Release の添付ファイルと一致するかを検証 / Verify the file matches the release asset
+gh release verify-asset v2.00 EVMM200M.zip -R unagiworks/evmemo
+```
+
+ファイル名とバージョンは、ダウンロードしたものに合わせて読み替えてください。
 
 ## ビルド
 
