@@ -13,7 +13,7 @@
  *   引用              "> " "> > "              → 同じ記号
  *
  * 記号だけで本文が空の行で Enter を押した場合は、記号を消してリストを終える（改行はしない）。
- * 同じ行で Tab を押した場合は、記号を消してインデントを残したままタブを入れる。
+ * 同じ行で Tab を押した場合は、引用以外のとき記号を消してインデントを残したままタブを入れる。
  * 行頭（インデントは可）の "- [" の後ろにスペースを入力した場合は、"- [ ] " に補完する。
  */
 
@@ -184,7 +184,7 @@ static int ParseMarker( const WCHAR *text, int p, int le, WCHAR *out, int *pl, i
 /*---------------------
 Enter（WM_CHAR '\r'）と Tab（WM_CHAR '\x09'）の共通処理
 bTab が FALSE（Enter）：次の行の記号を挿入（本文が空なら記号を消してリストを終える）
-bTab が TRUE（Tab）  ：本文が空の列挙行なら記号を消し、行頭のインデントを残してタブを入れる
+bTab が TRUE（Tab）  ：本文が空の列挙行（引用を除く）なら記号を消し、行頭のインデントを残してタブを入れる
 補助を行った場合は TRUE（呼び出し元は EDIT に WM_CHAR を渡さない）
   ---------------------*/
 static BOOL HandleListKey( HWND hwnd, BOOL bTab )
@@ -213,6 +213,7 @@ static BOOL HandleListKey( HWND hwnd, BOOL bTab )
 	/* インデント */
 	p = ls ;
 	while( p < le && ( text[ p ] == L' ' || text[ p ] == L'\t' ) ) p ++ ;
+	if( bTab && p < le && text[ p ] == L'>' ) goto finish ;		/* 引用行は Tab の対象外 */
 	if( !bTab )
 	{
 		if( !Append( prefix, &pl, MD_PREFIX_MAX, L"\r\n", 2 ) ) goto finish ;
