@@ -13,6 +13,8 @@
  *   引用              "> " "> > "              → 同じ記号
  *
  * 記号だけで本文が空の行で Enter を押した場合は、記号を消してリストを終える（改行はしない）。
+ * 同じ行で Tab を押した場合は、記号を消してインデントを残したままタブを入れる。
+ * 行頭（インデントは可）の "- [" の後ろにスペースを入力した場合は、"- [ ] " に補完する。
  */
 
 #define	MD_PREFIX_MAX	256		/* 次の行に付ける行頭（インデント＋記号）の最大長 */
@@ -94,6 +96,7 @@ static const MdEnumerator Enumerators[] =
 static BOOL Append( WCHAR *buf, int *pos, int max, const WCHAR *s, int n )
 {
 	int	i ;
+	if( buf == NULL ) return TRUE ;
 	if( *pos + n >= max ) return FALSE ;
 	for( i = 0 ; i < n ; i ++ ) buf[ ( *pos ) ++ ] = s[ i ] ;
 	buf[ *pos ] = L'\0' ;
@@ -119,8 +122,8 @@ static int MatchCheckbox( const WCHAR *text, int q, int le, int *w, BOOL allowEo
 
 /*---------------------
 行頭記号の解析
-text[p] から行末 le までを調べ、記号なら次の行の記号を out に追加し、記号の終わり（後ろの空白を含む）を返す。
-記号でなければ -1。
+text[p] から行末 le までを調べ、記号なら次の行の記号を out に追加し（out が NULL なら省略）、
+記号の終わり（後ろの空白を含む）を返す。記号でなければ -1。
   ---------------------*/
 static int ParseMarker( const WCHAR *text, int p, int le, WCHAR *out, int *pl, int max )
 {
@@ -179,11 +182,12 @@ static int ParseMarker( const WCHAR *text, int p, int le, WCHAR *out, int *pl, i
 }
 
 /*---------------------
-Enter（WM_CHAR '\r'）の処理
+Enter（WM_CHAR '\r'）と Tab（WM_CHAR '\x09'）の共通処理
+bTab が FALSE（Enter）：次の行の記号を挿入（本文が空なら記号を消してリストを終える）
+bTab が TRUE（Tab）  ：本文が空の列挙行なら記号を消し、行頭のインデントを残してタブを入れる
 補助を行った場合は TRUE（呼び出し元は EDIT に WM_CHAR を渡さない）
-FALSE なら通常の改行として EDIT に処理させる
   ---------------------*/
-BOOL MdInputOnReturn( HWND hwnd )
+static BOOL HandleListKey( HWND hwnd, BOOL bTab )
 {
 	WCHAR	*text ;
 	WCHAR	prefix[ MD_PREFIX_MAX ] ;
@@ -191,13 +195,14 @@ BOOL MdInputOnReturn( HWND hwnd )
 	DWORD	selStart = 0, selEnd = 0 ;
 	BOOL	done = FALSE ;
 
+	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
+	if( bTab && selStart != selEnd ) return FALSE ;
 	len = GetWindowTextLength( hwnd ) ;
-	if( len <= 0 ) return FALSE ;
+	if( len <= 0 || selStart > (DWORD)len ) return FALSE ;
 	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
 	if( text == NULL ) return FALSE ;
 	len = GetWindowText( hwnd, text, len + 1 ) ;
-	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
-	if( (int)selStart > len ) goto finish ;
+	if( selStart > (DWORD)len ) goto finish ;
 
 	/* 論理行（折り返しではなく改行で区切られた行）の範囲 */
 	ls = selStart ;
@@ -208,31 +213,84 @@ BOOL MdInputOnReturn( HWND hwnd )
 	/* インデント */
 	p = ls ;
 	while( p < le && ( text[ p ] == L' ' || text[ p ] == L'\t' ) ) p ++ ;
-	if( !Append( prefix, &pl, MD_PREFIX_MAX, L"\r\n", 2 ) ) goto finish ;
-	if( !Append( prefix, &pl, MD_PREFIX_MAX, text + ls, p - ls ) ) goto finish ;
+	if( !bTab )
+	{
+		if( !Append( prefix, &pl, MD_PREFIX_MAX, L"\r\n", 2 ) ) goto finish ;
+		if( !Append( prefix, &pl, MD_PREFIX_MAX, text + ls, p - ls ) ) goto finish ;
+	}
 
-	markEnd = ParseMarker( text, p, le, prefix, &pl, MD_PREFIX_MAX ) ;
+	markEnd = ParseMarker( text, p, le, bTab ? NULL : prefix, &pl, MD_PREFIX_MAX ) ;
 	if( markEnd < 0 ) goto finish ;
-	if( (int)selStart < markEnd ) goto finish ;		/* キャレットが記号の途中なら通常の改行 */
+	if( (int)selStart < markEnd ) goto finish ;		/* キャレットが記号の途中なら通常通り */
 
-	/* 本文が空なら記号を消してリストを終える */
+	/* 本文が空なら記号を消す（Enter：リストを終える、Tab：インデントを残してタブを入れる） */
 	if( selStart == selEnd )
 	{
 		for( i = markEnd ; i < le && ( text[ i ] == L' ' || text[ i ] == L'\t' ) ; i ++ ) ;
 		if( i == le )
 		{
-			SendMessage( hwnd, EM_SETSEL, (WPARAM)ls, (LPARAM)le ) ;
-			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)L"" ) ;
+			SendMessage( hwnd, EM_SETSEL, (WPARAM)( bTab ? p : ls ), (LPARAM)le ) ;
+			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)( bTab ? L"\t" : L"" ) ) ;
 			done = TRUE ;
 			goto finish ;
 		}
 	}
+
+	if( bTab ) goto finish ;		/* 本文がある行での Tab は通常のまま */
 
 	/* 改行＋次の行の記号を挿入（選択範囲があれば置き換え。Ctrl+Z で一度に戻せる） */
 	SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)prefix ) ;
 	done = TRUE ;
 
 finish :
+	HeapFree( GetProcessHeap(), 0, text ) ;
+	return done ;
+}
+
+BOOL MdInputOnReturn( HWND hwnd )
+{
+	return HandleListKey( hwnd, FALSE ) ;
+}
+
+BOOL MdInputOnTab( HWND hwnd )
+{
+	return HandleListKey( hwnd, TRUE ) ;
+}
+
+/*---------------------
+スペース（WM_CHAR ' '）の処理
+行頭（インデントは可）の "- [" の直後（行末）でスペースを押したとき、
+"- [ ] " に補完する（Ctrl+Z で戻せる）。補完した場合は TRUE
+  ---------------------*/
+BOOL MdInputOnSpace( HWND hwnd )
+{
+	WCHAR	*text ;
+	int		len, p ;
+	DWORD	selStart = 0, selEnd = 0 ;
+	BOOL	done = FALSE ;
+
+	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
+	if( selStart != selEnd || selStart < 3 ) return FALSE ;
+
+	len = GetWindowTextLength( hwnd ) ;
+	if( len < 3 || selStart > (DWORD)len ) return FALSE ;
+	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
+	if( text == NULL ) return FALSE ;
+	len = GetWindowText( hwnd, text, len + 1 ) ;
+
+	if( selStart <= (DWORD)len
+		&& ( (int)selStart == len || text[ selStart ] == L'\r' || text[ selStart ] == L'\n' )
+		&& text[ selStart - 3 ] == L'-' && text[ selStart - 2 ] == L' ' && text[ selStart - 1 ] == L'[' )
+	{
+		p = (int)selStart - 3 ;
+		while( p > 0 && ( text[ p - 1 ] == L' ' || text[ p - 1 ] == L'\t' ) ) p -- ;
+		if( p == 0 || text[ p - 1 ] == L'\n' || text[ p - 1 ] == L'\r' )
+		{
+			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)L" ] " ) ;
+			done = TRUE ;
+		}
+	}
+
 	HeapFree( GetProcessHeap(), 0, text ) ;
 	return done ;
 }
