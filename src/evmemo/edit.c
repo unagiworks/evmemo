@@ -299,8 +299,8 @@ static LRESULT	EditWndProcMain( HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 				}
 				if( pSettings->bMarkdownInput && MdInputOnTab( hwnd ) ) return 0 ;
 				break ;
-			case ' ' :
-				if( pSettings->bMarkdownInput && MdInputOnSpace( hwnd ) ) return 0 ;
+			case '\x08' :
+				if( pSettings->bMarkdownInput && MdInputOnBackspace( hwnd ) ) return 0 ;
 				break ;
 			case (('T'-'A')+1) :		/* Ctrl+T：日付と時刻 */
 			case (('D'-'A')+1) :		/* Ctrl+D：日付 */

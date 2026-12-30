@@ -227,7 +227,7 @@ pre, code { font-family: Consolas, "MS Gothic", monospace; } pre { background: #
 <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>ページタイトルへフォーカスを移動</td></tr>
 <tr><td><kbd>Enter</kbd></td><td>改行（字下げや行頭の記号を次の行へ引き継ぎます）</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>行頭の記号を付けずに改行</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>チェックボックスの行で、チェックを付ける / 外す</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>チェックボックスの行でチェックを付ける / 外す（ほかの行では <code>- [ ] </code> を付けてチェックボックス化します）</td></tr>
 <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>カーソル位置の URL を開く</td></tr>
 </tbody>
 </table>
@@ -256,6 +256,7 @@ pre, code { font-family: Consolas, "MS Gothic", monospace; } pre { background: #
 <ul>
 <li>記号だけで本文が空の行で <kbd>Enter</kbd> を押すと、記号を消してリストを終えます（改行はしません）。</li>
 <li>記号だけで本文が空の行（引用を除く）で <kbd>Tab</kbd> を押すと、記号を消して TAB を入れます（行頭の字下げは残します）。</li>
+<li>記号だけで本文が空の行（引用を除く）で <kbd>Backspace</kbd> を押すと、記号をまとめて消します（行頭の字下げは残します）。</li>
 <li><kbd>Shift</kbd>+<kbd>Enter</kbd> を押すと、記号を付けずに改行します。</li>
 <li>この機能は、<a href="#settings">設定ダイアログ</a>の「Markdown入力補助」でオン / オフできます。初期設定はオンです。</li>
 </ul>
@@ -267,7 +268,7 @@ pre, code { font-family: Consolas, "MS Gothic", monospace; } pre { background: #
 <li><code>[ ]</code> の部分をマウスでクリックする</li>
 <li>その行にカーソルを置いて <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押す</li>
 </ul>
-<p>行頭で <code>- [</code> のあとにスペースを入力すると、<code>- [ ] </code> に補完されます（字下げした行でも使えます）。</p>
+<p>チェックボックスではない行で <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押すと、リストの記号（<code>- </code> / <code>* </code> / <code>+ </code>）は <code>- [ ] </code> に置き換わり、それ以外の行は行頭（字下げの後ろ）に <code>- [ ] </code> が付きます。</p>
 <p>この機能は、Markdown 入力補助がオンのときに働きます。</p>
 
 <h3 id="tabwidth">TAB の表示幅</h3>

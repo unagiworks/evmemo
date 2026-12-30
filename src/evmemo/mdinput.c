@@ -14,7 +14,7 @@
  *
  * 記号だけで本文が空の行で Enter を押した場合は、記号を消してリストを終える（改行はしない）。
  * 同じ行で Tab を押した場合は、引用以外のとき記号を消してインデントを残したままタブを入れる。
- * 行頭（インデントは可）の "- [" の後ろにスペースを入力した場合は、"- [ ] " に補完する。
+ * 同じ行で Backspace を押した場合は、引用以外のとき記号を消してインデントを残す。
  */
 
 #define	MD_PREFIX_MAX	256		/* 次の行に付ける行頭（インデント＋記号）の最大長 */
@@ -181,22 +181,28 @@ static int ParseMarker( const WCHAR *text, int p, int le, WCHAR *out, int *pl, i
 	return -1 ;
 }
 
+#define	MD_KEY_RETURN		0
+#define	MD_KEY_TAB			1
+#define	MD_KEY_BACKSPACE	2
+
 /*---------------------
-Enter（WM_CHAR '\r'）と Tab（WM_CHAR '\x09'）の共通処理
-bTab が FALSE（Enter）：次の行の記号を挿入（本文が空なら記号を消してリストを終える）
-bTab が TRUE（Tab）  ：本文が空の列挙行（引用を除く）なら記号を消し、行頭のインデントを残してタブを入れる
+Enter（WM_CHAR '\r'）、Tab（WM_CHAR '\x09'）、Backspace（WM_CHAR '\x08'）の共通処理
+MD_KEY_RETURN    ：次の行の記号を挿入（本文が空なら記号を消してリストを終える）
+MD_KEY_TAB       ：本文が空の列挙行（引用を除く）なら記号を消し、行頭のインデントを残してタブを入れる
+MD_KEY_BACKSPACE ：本文が空の列挙行（引用を除く）なら記号を消し、行頭のインデントを残す
 補助を行った場合は TRUE（呼び出し元は EDIT に WM_CHAR を渡さない）
   ---------------------*/
-static BOOL HandleListKey( HWND hwnd, BOOL bTab )
+static BOOL HandleListKey( HWND hwnd, int mode )
 {
 	WCHAR	*text ;
 	WCHAR	prefix[ MD_PREFIX_MAX ] ;
 	int		len, ls, le, p, markEnd, pl = 0, i ;
 	DWORD	selStart = 0, selEnd = 0 ;
+	BOOL	bKeepIndent = ( mode != MD_KEY_RETURN ) ;
 	BOOL	done = FALSE ;
 
 	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
-	if( bTab && selStart != selEnd ) return FALSE ;
+	if( bKeepIndent && selStart != selEnd ) return FALSE ;
 	len = GetWindowTextLength( hwnd ) ;
 	if( len <= 0 || selStart > (DWORD)len ) return FALSE ;
 	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
@@ -213,31 +219,31 @@ static BOOL HandleListKey( HWND hwnd, BOOL bTab )
 	/* インデント */
 	p = ls ;
 	while( p < le && ( text[ p ] == L' ' || text[ p ] == L'\t' ) ) p ++ ;
-	if( bTab && p < le && text[ p ] == L'>' ) goto finish ;		/* 引用行は Tab の対象外 */
-	if( !bTab )
+	if( bKeepIndent && p < le && text[ p ] == L'>' ) goto finish ;		/* 引用行は Tab / Backspace の対象外 */
+	if( !bKeepIndent )
 	{
 		if( !Append( prefix, &pl, MD_PREFIX_MAX, L"\r\n", 2 ) ) goto finish ;
 		if( !Append( prefix, &pl, MD_PREFIX_MAX, text + ls, p - ls ) ) goto finish ;
 	}
 
-	markEnd = ParseMarker( text, p, le, bTab ? NULL : prefix, &pl, MD_PREFIX_MAX ) ;
+	markEnd = ParseMarker( text, p, le, bKeepIndent ? NULL : prefix, &pl, MD_PREFIX_MAX ) ;
 	if( markEnd < 0 ) goto finish ;
 	if( (int)selStart < markEnd ) goto finish ;		/* キャレットが記号の途中なら通常通り */
 
-	/* 本文が空なら記号を消す（Enter：リストを終える、Tab：インデントを残してタブを入れる） */
+	/* 本文が空なら記号を消す（Enter：リストを終える、Tab：タブを入れる、Backspace：インデントを残す） */
 	if( selStart == selEnd )
 	{
 		for( i = markEnd ; i < le && ( text[ i ] == L' ' || text[ i ] == L'\t' ) ; i ++ ) ;
 		if( i == le )
 		{
-			SendMessage( hwnd, EM_SETSEL, (WPARAM)( bTab ? p : ls ), (LPARAM)le ) ;
-			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)( bTab ? L"\t" : L"" ) ) ;
+			SendMessage( hwnd, EM_SETSEL, (WPARAM)( bKeepIndent ? p : ls ), (LPARAM)le ) ;
+			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)( ( mode == MD_KEY_TAB ) ? L"\t" : L"" ) ) ;
 			done = TRUE ;
 			goto finish ;
 		}
 	}
 
-	if( bTab ) goto finish ;		/* 本文がある行での Tab は通常のまま */
+	if( bKeepIndent ) goto finish ;		/* 本文がある行での Tab / Backspace は通常のまま */
 
 	/* 改行＋次の行の記号を挿入（選択範囲があれば置き換え。Ctrl+Z で一度に戻せる） */
 	SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)prefix ) ;
@@ -250,50 +256,17 @@ finish :
 
 BOOL MdInputOnReturn( HWND hwnd )
 {
-	return HandleListKey( hwnd, FALSE ) ;
+	return HandleListKey( hwnd, MD_KEY_RETURN ) ;
 }
 
 BOOL MdInputOnTab( HWND hwnd )
 {
-	return HandleListKey( hwnd, TRUE ) ;
+	return HandleListKey( hwnd, MD_KEY_TAB ) ;
 }
 
-/*---------------------
-スペース（WM_CHAR ' '）の処理
-行頭（インデントは可）の "- [" の直後（行末）でスペースを押したとき、
-"- [ ] " に補完する（Ctrl+Z で戻せる）。補完した場合は TRUE
-  ---------------------*/
-BOOL MdInputOnSpace( HWND hwnd )
+BOOL MdInputOnBackspace( HWND hwnd )
 {
-	WCHAR	*text ;
-	int		len, p ;
-	DWORD	selStart = 0, selEnd = 0 ;
-	BOOL	done = FALSE ;
-
-	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
-	if( selStart != selEnd || selStart < 3 ) return FALSE ;
-
-	len = GetWindowTextLength( hwnd ) ;
-	if( len < 3 || selStart > (DWORD)len ) return FALSE ;
-	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
-	if( text == NULL ) return FALSE ;
-	len = GetWindowText( hwnd, text, len + 1 ) ;
-
-	if( selStart <= (DWORD)len
-		&& ( (int)selStart == len || text[ selStart ] == L'\r' || text[ selStart ] == L'\n' )
-		&& text[ selStart - 3 ] == L'-' && text[ selStart - 2 ] == L' ' && text[ selStart - 1 ] == L'[' )
-	{
-		p = (int)selStart - 3 ;
-		while( p > 0 && ( text[ p - 1 ] == L' ' || text[ p - 1 ] == L'\t' ) ) p -- ;
-		if( p == 0 || text[ p - 1 ] == L'\n' || text[ p - 1 ] == L'\r' )
-		{
-			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)L" ] " ) ;
-			done = TRUE ;
-		}
-	}
-
-	HeapFree( GetProcessHeap(), 0, text ) ;
-	return done ;
+	return HandleListKey( hwnd, MD_KEY_BACKSPACE ) ;
 }
 
 /*=====================
@@ -341,34 +314,67 @@ static void ToggleCheckbox( HWND hwnd, int open, int w, BOOL blank, DWORD selSta
 }
 
 /*---------------------
-キーボードでのチェック切替（Ctrl+Enter）
-キャレットのある行がチェックボックス行なら、空欄は "x" に、文字が入っていれば空欄に戻して TRUE。
-チェックボックス行でなければ何もせず FALSE
+キーボードでのチェック切替／TODO 化（Ctrl+Enter）
+チェックボックス行なら、空欄は "x" に、文字が入っていれば空欄に戻す。
+リスト行（"- " / "* " / "+ "）は "- [ ] " に置き換え、それ以外の行はインデントの後ろに "- [ ] " を挿入する。
   ---------------------*/
 BOOL MdInputToggleCheckbox( HWND hwnd )
 {
-	WCHAR	*text ;
-	int		len, open, w, cb ;
+	WCHAR	*text = NULL ;
+	int		len = 0, ls, le, p, open, w, cb ;
 	DWORD	selStart = 0, selEnd = 0 ;
-	BOOL	done = FALSE ;
+	int		repStart, repEnd, repLen, delta ;
+	const WCHAR	*rep = L"- [ ] " ;
 
-	len = GetWindowTextLength( hwnd ) ;
-	if( len <= 0 ) return FALSE ;
-	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
-	if( text == NULL ) return FALSE ;
-	len = GetWindowText( hwnd, text, len + 1 ) ;
 	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
-	if( (int)selStart <= len )
+	len = GetWindowTextLength( hwnd ) ;
+	if( len > 0 )
+	{
+		text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
+		if( text == NULL ) return FALSE ;
+		len = GetWindowText( hwnd, text, len + 1 ) ;
+	}
+	if( (int)selStart > len )
+	{
+		if( text != NULL ) HeapFree( GetProcessHeap(), 0, text ) ;
+		return FALSE ;
+	}
+
+	if( len > 0 )
 	{
 		cb = FindLineCheckbox( text, len, (int)selStart, &open, &w ) ;
 		if( cb >= 0 )
 		{
 			ToggleCheckbox( hwnd, open, w, ( w == 1 && text[ open + 1 ] == L' ' ), selStart, selEnd ) ;
-			done = TRUE ;
+			HeapFree( GetProcessHeap(), 0, text ) ;
+			return TRUE ;
 		}
+
+		ls = selStart ;
+		while( ls > 0 && text[ ls - 1 ] != L'\n' && text[ ls - 1 ] != L'\r' ) ls -- ;
+		le = selStart ;
+		while( le < len && text[ le ] != L'\r' && text[ le ] != L'\n' ) le ++ ;
+		p = ls ;
+		while( p < le && ( text[ p ] == L' ' || text[ p ] == L'\t' ) ) p ++ ;
+		repStart = p ;
+		repEnd = ( p + 1 < le && ( text[ p ] == L'-' || text[ p ] == L'*' || text[ p ] == L'+' ) && text[ p + 1 ] == L' ' ) ? p + 2 : p ;
+		HeapFree( GetProcessHeap(), 0, text ) ;
+	} else
+	{
+		repStart = 0 ;
+		repEnd = 0 ;
 	}
-	HeapFree( GetProcessHeap(), 0, text ) ;
-	return done ;
+
+	repLen = 6 ;
+	delta = repLen - ( repEnd - repStart ) ;
+	SendMessage( hwnd, EM_SETSEL, (WPARAM)repStart, (LPARAM)repEnd ) ;
+	SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)rep ) ;
+	if( (int)selStart >= repEnd ) selStart += delta ;
+	else if( (int)selStart > repStart ) selStart = repStart + repLen ;
+	if( (int)selEnd >= repEnd ) selEnd += delta ;
+	else if( (int)selEnd > repStart ) selEnd = repStart + repLen ;
+	SendMessage( hwnd, EM_SETSEL, (WPARAM)selStart, (LPARAM)selEnd ) ;
+	return TRUE ;
 }
 
 /* pt（クライアント座標）の下にあるチェックボックスを探す */
