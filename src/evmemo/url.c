@@ -117,17 +117,6 @@ static HFONT GetEditFont( HWND hwnd )
 	return font ? font : (HFONT)GetStockObject( SYSTEM_FONT ) ;
 }
 
-static WCHAR *GetEditText( HWND hwnd, int *plen )
-{
-	int		len = GetWindowTextLength( hwnd ) ;
-	WCHAR	*text ;
-	if( len <= 0 ) return NULL ;
-	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
-	if( text == NULL ) return NULL ;
-	*plen = GetWindowText( hwnd, text, len + 1 ) ;
-	return text ;
-}
-
 /*---------------------
 表示範囲内のURL断片を列挙する
 splitsel : TRUEなら選択範囲の部分を除外する（選択表示を上書きしないため）

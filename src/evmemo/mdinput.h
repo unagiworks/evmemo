@@ -16,5 +16,5 @@ BOOL MdInputOnBackspace( HWND hwnd ) ;
 BOOL MdInputPreProcess( HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, LRESULT *result ) ;
 void MdInputPostProcess( HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam ) ;
 
-/* チェックボックス行のチェック切替／通常行・リスト行の TODO 化（Ctrl+Enter）。処理したら TRUE */
+/* チェックボックス行のチェック切替／それ以外の行のチェックボックス化（Ctrl+Enter）。処理したら TRUE */
 BOOL MdInputToggleCheckbox( HWND hwnd ) ;

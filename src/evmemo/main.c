@@ -90,7 +90,7 @@ static int MenuSwitch( HWND hwnd, WPARAM wParam )
 			SendMenu( hwnd ) ;
 			break ;
 		case IDA_CHECKTOGGLE :		/* Ctrl+Enter */
-			/* キャレットがチェックボックス行にあればチェックを切り替える。それ以外では何もしない */
+			/* キャレットがチェックボックス行にあればチェックを切り替え、それ以外の行は "- [ ] " を付けてチェックボックスにする */
 			/* （1.x ではこのキーで折り返しモードを切り替えていたが、2.00 で廃止。折り返しはアイコンのクリックで切り替える） */
 			if( pSettings->bMarkdownInput && GetFocus() == hwnd_Edit ) MdInputToggleCheckbox( hwnd_Edit ) ;
 			break ;
