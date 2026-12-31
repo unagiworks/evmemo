@@ -16,7 +16,7 @@ ID を増やしたり意味を変えたりしたら、すべての言語の lang
 #ifdef _DEBUG
 #define	EVLANG_FILEFLAGS		VS_FF_DEBUG
 #else
-#define	EVLANG_FILEFLAGS		0		/* 正式版。beta のあいだは VS_FF_PRERELEASE にする */
+#define	EVLANG_FILEFLAGS		VS_FF_PRERELEASE	/* beta のあいだ。正式版では 0 にする */
 #endif
 
 #define	IDS_LANG_VERSION		1			/* EVLANG_VERSION と同じ数字 */
