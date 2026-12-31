@@ -420,3 +420,47 @@ void EvCopyMemory( void *dst, const void *src, SIZE_T len )
 	const BYTE		*s = (const BYTE *)src ;
 	while( len -- ) *d ++ = *s ++ ;
 }
+
+/*=====================
+EDIT の本文を扱う共通処理（自動インデント、Markdown入力補助、クリッカブルURL）
+  =====================*/
+
+/* 本文をヒープに読み込む（HeapFree で解放）。*plen に文字数を入れる。本文が空か、確保に失敗したら NULL */
+WCHAR *GetEditText( HWND hwnd, int *plen )
+{
+	int		len = GetWindowTextLength( hwnd ) ;
+	WCHAR	*text = NULL ;
+	*plen = len ;
+	if( len > 0 )
+	{
+		text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
+		if( text != NULL ) *plen = GetWindowText( hwnd, text, len + 1 ) ;
+	}
+	return text ;
+}
+
+/* 文字位置 ci を含む論理行（折り返しではなく改行で区切られた行）の範囲を *ls 〜 *le に入れ、
+   行頭のインデント（スペース/TAB）の終わりを返す */
+int GetEditLine( const WCHAR *text, int len, int ci, int *ls, int *le )
+{
+	int	s = ci, e = ci ;
+	while( s > 0 && text[ s - 1 ] != L'\n' && text[ s - 1 ] != L'\r' ) s -- ;
+	while( e < len && text[ e ] != L'\r' && text[ e ] != L'\n' ) e ++ ;
+	*ls = s ;
+	*le = e ;
+	return SkipBlank( text, s, e ) ;
+}
+
+/* text[p] から le まで、スペースと TAB を飛ばした位置を返す */
+int SkipBlank( const WCHAR *text, int p, int le )
+{
+	while( p < le && ( text[ p ] == L' ' || text[ p ] == L'\t' ) ) p ++ ;
+	return p ;
+}
+
+/* start 〜 end を str に置き換える（Ctrl+Z で戻せる） */
+void ReplaceEditRange( HWND hwnd, int start, int end, const WCHAR *str )
+{
+	SendMessage( hwnd, EM_SETSEL, (WPARAM)start, (LPARAM)end ) ;
+	SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)str ) ;
+}

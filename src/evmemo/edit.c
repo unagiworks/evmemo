@@ -28,36 +28,24 @@ static BOOL AutoIndentOnReturn( HWND hwnd )
 	DWORD	selStart = 0, selEnd = 0 ;
 	BOOL	done = FALSE ;
 
-	len = GetWindowTextLength( hwnd ) ;
-	if( len <= 0 ) return FALSE ;
-	text = HeapAlloc( GetProcessHeap(), 0, ( len + 1 ) * sizeof( WCHAR ) ) ;
+	text = GetEditText( hwnd, &len ) ;
 	if( text == NULL ) return FALSE ;
-	len = GetWindowText( hwnd, text, len + 1 ) ;
 	SendMessage( hwnd, EM_GETSEL, (WPARAM)&selStart, (LPARAM)&selEnd ) ;
 	if( (int)selStart > len ) goto finish ;
 
-	/* 論理行（折り返しではなく改行で区切られた行）の範囲 */
-	ls = selStart ;
-	while( ls > 0 && text[ ls - 1 ] != L'\n' && text[ ls - 1 ] != L'\r' ) ls -- ;
-	le = selStart ;
-	while( le < len && text[ le ] != L'\r' && text[ le ] != L'\n' ) le ++ ;
+	/* 論理行の範囲とインデントの終わり */
+	p = GetEditLine( text, len, (int)selStart, &ls, &le ) ;
 
 	/* インデントだけの行なら、インデントを消して終える（改行はしない。Markdown入力補助と同じ） */
-	if( selStart == selEnd && le > ls )
+	if( selStart == selEnd && le > ls && p == le )
 	{
-		for( i = ls ; i < le && ( text[ i ] == L' ' || text[ i ] == L'\t' ) ; i ++ ) ;
-		if( i == le )
-		{
-			SendMessage( hwnd, EM_SETSEL, (WPARAM)ls, (LPARAM)le ) ;
-			SendMessage( hwnd, EM_REPLACESEL, (WPARAM)TRUE, (LPARAM)L"" ) ;
-			done = TRUE ;
-			goto finish ;
-		}
+		ReplaceEditRange( hwnd, ls, le, L"" ) ;
+		done = TRUE ;
+		goto finish ;
 	}
 
-	/* インデントの終わり */
-	p = ls ;
-	while( p < (int)selStart && ( text[ p ] == L' ' || text[ p ] == L'\t' ) ) p ++ ;
+	/* インデントの終わり（キャレットより前の分だけ） */
+	if( p > (int)selStart ) p = (int)selStart ;
 	n = p - ls ;
 	if( n == 0 ) goto finish ;		/* インデントなし：通常の改行 */
 
@@ -297,6 +285,10 @@ static LRESULT	EditWndProcMain( HWND hwnd, UINT message, WPARAM wParam, LPARAM l
 					SetFocus( hwnd_ComboBox ) ;
 					return 0 ;
 				}
+				if( pSettings->bMarkdownInput && MdInputOnTab( hwnd ) ) return 0 ;
+				break ;
+			case '\x08' :
+				if( pSettings->bMarkdownInput && MdInputOnBackspace( hwnd ) ) return 0 ;
 				break ;
 			case (('T'-'A')+1) :		/* Ctrl+T：日付と時刻 */
 			case (('D'-'A')+1) :		/* Ctrl+D：日付 */

@@ -226,11 +226,11 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>Shift</kbd>+<kbd>Ins</kbd></td><td>貼り付け</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><a href="#datetime">現在日時貼り付け</a></td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><a href="#datetime">現在日付貼り付け</a></td></tr>
-<tr><td><kbd>Tab</kbd></td><td>TAB 文字を入力</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>TAB 文字を入力（本文が空のリストなどの行では、記号を消して TAB を入れます。引用を除く）</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>ページタイトルへフォーカスを移動</td></tr>
 <tr><td><kbd>Enter</kbd></td><td>改行（字下げや行頭の記号を次の行へ引き継ぎます）</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>行頭の記号を付けずに改行</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>チェックボックスの行で、チェックを付ける / 外す</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>チェックボックスの行でチェックを付ける / 外す（ほかの行では <code>- [ ] </code> を付けてチェックボックス化します）</td></tr>
 <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>カーソル位置の URL を開く</td></tr>
 </tbody>
 </table>
@@ -258,6 +258,8 @@
 </table>
 <ul>
 <li>記号だけで本文が空の行で <kbd>Enter</kbd> を押すと、記号を消してリストを終えます（改行はしません）。</li>
+<li>記号だけで本文が空の行（引用を除く）で <kbd>Tab</kbd> を押すと、記号を消して TAB を入れます（行頭の字下げは残します）。</li>
+<li>記号だけで本文が空の行（引用を除く）で <kbd>Backspace</kbd> を押すと、記号をまとめて消します（行頭の字下げは残します）。</li>
 <li><kbd>Shift</kbd>+<kbd>Enter</kbd> を押すと、記号を付けずに改行します。</li>
 <li>この機能は、<a href="#settings">設定ダイアログ</a>の「Markdown入力補助」でオン / オフできます。初期設定はオンです。</li>
 </ul>
@@ -269,6 +271,7 @@
 <li><code>[ ]</code> の部分をマウスでクリックする</li>
 <li>その行にカーソルを置いて <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押す</li>
 </ul>
+<p>チェックボックスではない行で <kbd>Ctrl</kbd>+<kbd>Enter</kbd> を押すと、リスト、番号付きリスト、引用の記号（<code>- </code>、<code>1. </code>、<code>&gt; </code> など）は <code>- [ ] </code> に置き換わり、それ以外の行は行頭（字下げの後ろ）に <code>- [ ] </code> が付きます。</p>
 <p>この機能は、Markdown 入力補助がオンのときに働きます。</p>
 
 <h3 id="tabwidth">TAB の表示幅</h3>
@@ -708,11 +711,11 @@
 <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>Shift</kbd>+<kbd>Ins</kbd></td><td>Paste</td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td><a href="#datetime">Inserts the current date and time</a></td></tr>
 <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td><a href="#datetime">Inserts the current date</a></td></tr>
-<tr><td><kbd>Tab</kbd></td><td>Types a tab character</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Types a tab character (on a line with only a mark and no text, except block quotes, removes the mark and inserts a tab)</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Moves the focus to the page title</td></tr>
 <tr><td><kbd>Enter</kbd></td><td>New line (carries the indentation and the mark at the start of the line over to the next line)</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>New line without the mark at the start of the line</td></tr>
-<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Checks or unchecks the check box on the line</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Checks or unchecks the check box on the line (on other lines, turns the line into a check box with <code>- [ ] </code>)</td></tr>
 <tr><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td>Opens the URL at the cursor</td></tr>
 </tbody>
 </table>
@@ -740,6 +743,8 @@
 </table>
 <ul>
 <li>Pressing <kbd>Enter</kbd> on a line that has only the mark and no text removes the mark and ends the list (no new line is added).</li>
+<li>Pressing <kbd>Tab</kbd> on a line that has only the mark and no text (except block quotes) removes the mark and inserts a tab (keeping any indentation at the start of the line).</li>
+<li>Pressing <kbd>Backspace</kbd> on a line that has only the mark and no text (except block quotes) removes the whole mark (keeping any indentation at the start of the line).</li>
 <li>Pressing <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line without the mark.</li>
 <li>You can turn this on or off with "Markdown editing assist" in the <a href="#settings">Settings dialog</a>. It is on by default.</li>
 </ul>
@@ -751,6 +756,7 @@
 <li>Click the <code>[ ]</code> part with the mouse</li>
 <li>Put the cursor on the line and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd></li>
 </ul>
+<p>Pressing <kbd>Ctrl</kbd>+<kbd>Enter</kbd> on a line that is not a check box replaces the mark of a list, numbered list or block quote (<code>- </code>, <code>1. </code>, <code>&gt; </code> and so on) with <code>- [ ] </code>, or inserts <code>- [ ] </code> at the start of the line (after any indentation) on other lines.</p>
 <p>This works when Markdown editing assist is on.</p>
 
 <h3 id="tabwidth">Tab width</h3>
