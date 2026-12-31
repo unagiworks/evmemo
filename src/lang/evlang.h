@@ -11,8 +11,8 @@ ID を増やしたり意味を変えたりしたら、すべての言語の lang
 
 /* 言語 DLL のバージョン情報（VERSIONINFO）。EXE（EvMemo.rc）と EVMEMO.DLL（evdll.rc）の版と揃える。
    EVLANG_VERSION とは別のもの（こちらはエクスプローラーのプロパティに出るだけ） */
-#define	EVLANG_FILEVERSION		2,0,0,0
-#define	EVLANG_FILEVERSION_STR	"2.0.0.0"
+#define	EVLANG_FILEVERSION		2,0,1,0
+#define	EVLANG_FILEVERSION_STR	"2.0.1.0"
 #ifdef _DEBUG
 #define	EVLANG_FILEFLAGS		VS_FF_DEBUG
 #else

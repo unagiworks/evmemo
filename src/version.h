@@ -5,8 +5,8 @@
 
 #define	PROGRAM_NAME		L"EvMEMO"
 #define	VERSION_LABEL		L""
-#define	VERSION_NUMBER		L"2.00"
-#define	VERSION_INT			200
+#define	VERSION_NUMBER		L"2.01"
+#define	VERSION_INT			201
 #define	VERSION_SUFFIX		L""
 
 /* アーキテクチャ名（About ダイアログの版の表示と、EvMemo.rc・evdll.rc の VERSIONINFO の FileDescription に使う）

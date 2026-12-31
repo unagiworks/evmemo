@@ -1,7 +1,7 @@
 ﻿//////////////////////////////////////////////////////////////////////////////
 
         超小型常駐メモ
-          EvMEMO version 2.00
+          EvMEMO version 2.01
             For Windows
               Programmed by Takamasa IMAMURA [UNAGI] 1998-2026
                 2026-12-10
